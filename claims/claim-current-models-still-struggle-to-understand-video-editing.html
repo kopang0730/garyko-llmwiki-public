@@ -27,30 +27,30 @@
   <meta name="twitter:image" content="https://wiki.garyko.com/assets/og-card.png">
   <title>通用 Vid-LLM 在视频剪辑元素识别、推理与功能判断上仍明显不足 · llmwiki</title>
   <script>try{var r=document.documentElement,t=localStorage.getItem('llmwiki.theme');if(t==='light'||t==='dark')r.dataset.theme=t;if(localStorage.getItem('llmwiki.sidebarCollapsed')==='true')r.classList.add('sidebar-collapsed')}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/wiki.css?v=20260927-theme-switch-v17">
-  <script defer src="../assets/wiki.js?v=20260927-theme-switch-v17"></script>
+  <link rel="stylesheet" href="../assets/wiki.css?v=20261214-reader-v18">
+  <script defer src="../assets/wiki.js?v=20261214-reader-v18"></script>
   <noscript><style>.wiki-sidebar{position:static;transform:none;visibility:visible;width:auto;height:auto}.menu-toggle{display:none}</style></noscript>
 </head>
-<body class="kind-claim" data-page="{&quot;slug&quot;: &quot;claims/claim-current-models-still-struggle-to-understand-video-editing&quot;, &quot;title&quot;: &quot;通用 Vid-LLM 在视频剪辑元素识别、推理与功能判断上仍明显不足&quot;, &quot;title_en&quot;: &quot;General Vid-LLMs Still Struggle With Editing-Element Recognition, Reasoning, and Functional Judgment&quot;, &quot;kind&quot;: &quot;claim&quot;, &quot;tags&quot;: [&quot;near-cvpr-2025&quot;, &quot;open-claim&quot;, &quot;video-editing&quot;, &quot;benchmarking&quot;], &quot;lang&quot;: &quot;zh&quot;}" data-lang="zh" data-asset-version="20260927-theme-switch-v17">
+<body class="kind-claim" data-page="{&quot;slug&quot;: &quot;claims/claim-current-models-still-struggle-to-understand-video-editing&quot;, &quot;title&quot;: &quot;通用 Vid-LLM 在视频剪辑元素识别、推理与功能判断上仍明显不足&quot;, &quot;title_en&quot;: &quot;General Vid-LLMs Still Struggle With Editing-Element Recognition, Reasoning, and Functional Judgment&quot;, &quot;kind&quot;: &quot;claim&quot;, &quot;tags&quot;: [&quot;near-cvpr-2025&quot;, &quot;open-claim&quot;, &quot;video-editing&quot;, &quot;benchmarking&quot;], &quot;lang&quot;: &quot;zh&quot;}" data-lang="zh" data-asset-version="20261214-reader-v18">
   <a class="skip-link" href="#content">跳到正文</a>
   <header class="mobile-topbar">
-    <a class="brand" href="../index.html"><span class="brand-mark">L</span><span><strong>LLMWIKI</strong></span></a>
+    <a class="brand" href="../index.html"><span class="brand-mark"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg></span><span><strong>LLMWiki</strong></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar" aria-label="菜单" title="菜单" data-menu-label="菜单" data-close-label="关闭菜单"><svg class="ui-icon menu-icon menu-icon--open" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="ui-icon menu-icon menu-icon--close" data-icon="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="menu-toggle-label">菜单</span></button>
   </header>
   <aside class="wiki-sidebar" id="wiki-sidebar">
     <button class="sidebar-collapse-toggle" type="button" aria-expanded="true" aria-controls="sidebar-panel" aria-label="折叠左侧导航" title="折叠左侧导航" data-collapse-label="折叠左侧导航" data-expand-label="展开左侧导航"><svg class="ui-icon sidebar-icon sidebar-icon--collapse" data-icon="panel-left-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg><svg class="ui-icon sidebar-icon sidebar-icon--expand" data-icon="panel-left-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg></button>
-    <a class="brand" href="../index.html"><span class="brand-mark">L</span><span><strong>LLMWIKI</strong><em>研究百科</em></span></a>
+    <a class="brand" href="../index.html"><span class="brand-mark"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg></span><span><strong>LLMWiki</strong><em>研究百科</em></span></a>
     <div class="sidebar-panel" id="sidebar-panel">
-      <form class="search-box" role="search"><label class="visually-hidden" for="site-search">搜索 llmwiki</label><svg class="ui-icon search-icon" data-icon="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="site-search" type="search" placeholder="搜索 llmwiki" autocomplete="off"><div id="search-results" class="search-results"></div><p id="search-status" class="visually-hidden" role="status" aria-live="polite"></p></form>
+      <form class="search-box" role="search"><label class="visually-hidden" for="site-search">搜索论文与主题</label><svg class="ui-icon search-icon" data-icon="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="site-search" type="search" placeholder="搜索论文与主题" autocomplete="off"><div id="search-results" class="search-results"></div><p id="search-status" class="visually-hidden" role="status" aria-live="polite"></p></form>
       <nav class="sidebar-nav">
-<h2>入口</h2><ul>
-<li><a href="../catalog.html">完整论文目录</a></li>
-<li><a href="../index.html">研究地图</a></li>
-<li><a href="../llm-wiki.html">LLM Wiki</a></li>
-<li><a href="../main.html">阅读入口</a></li>
-<li><a href="../tags.html">标签</a></li>
+<ul class="nav-shortcuts">
+<li><a href="../index.html"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg>研究地图</a></li>
+<li><a href="../main.html"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg>阅读入口</a></li>
+<li><a href="../catalog.html"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg>论文目录</a></li>
+<li><a href="../tags.html"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>标签</a></li>
+<li><a href="../llm-wiki.html"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg>关于 LLM Wiki</a></li>
 </ul>
-<h2>基础概念</h2><ul>
+<details class="nav-group"><summary data-count="8"><h2>基础概念</h2></summary><ul>
 <li><a href="../topics/computer-vision-overview.html"><span class="nav-title-primary">计算机视觉概览</span><span class="nav-title-translation" lang="en">（Computer Vision Overview）</span></a></li>
 <li><a href="../topics/datasets-metrics-and-benchmark-reliability.html"><span class="nav-title-primary">数据与评测基础</span><span class="nav-title-translation" lang="en">（Datasets &amp; Evaluation）</span></a></li>
 <li><a href="../topics/diffusion-models.html"><span class="nav-title-primary">扩散模型</span><span class="nav-title-translation" lang="en">（Diffusion Models）</span></a></li>
@@ -59,8 +59,8 @@
 <li><a href="../topics/vision-language-foundations.html"><span class="nav-title-primary">视觉语言基础</span><span class="nav-title-translation" lang="en">（Vision-Language Foundations）</span></a></li>
 <li><a href="../topics/vision-task-foundations.html"><span class="nav-title-primary">核心视觉任务</span><span class="nav-title-translation" lang="en">（Core Vision Tasks）</span></a></li>
 <li><a href="../topics/visual-generation-foundations.html"><span class="nav-title-primary">视觉生成基础</span><span class="nav-title-translation" lang="en">（Visual Generation Foundations）</span></a></li>
-</ul>
-<h2>研究专题</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="12"><h2>研究专题</h2></summary><ul>
 <li><a href="../topics/3d-gaussian-splatting.html"><span class="nav-title-primary">三维高斯泼溅</span><span class="nav-title-translation" lang="en">（3D Gaussian Splatting）</span></a></li>
 <li><a href="../topics/diffusion-efficiency-engineering.html"><span class="nav-title-primary">扩散效率工程</span><span class="nav-title-translation" lang="en">（Diffusion Efficiency）</span></a></li>
 <li><a href="../topics/gaussian-image-representation.html"><span class="nav-title-primary">二维图像高斯表征</span><span class="nav-title-translation" lang="en">（Gaussian Image Representations）</span></a></li>
@@ -73,11 +73,11 @@
 <li><a href="../topics/video-generation.html"><span class="nav-title-primary">视频生成</span><span class="nav-title-translation" lang="en">（Video Generation）</span></a></li>
 <li><a href="../topics/video-understanding.html"><span class="nav-title-primary">视频理解</span><span class="nav-title-translation" lang="en">（Video Understanding）</span></a></li>
 <li><a href="../topics/vision-language.html"><span class="nav-title-primary">视觉语言</span><span class="nav-title-translation" lang="en">（Vision-Language）</span></a></li>
-</ul>
-<h2>应用路线</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="1"><h2>应用路线</h2></summary><ul>
 <li><a href="../topics/sports-ai-roadmap.html">体育 AI</a></li>
-</ul>
-<h2>实体</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="9"><h2>实体</h2></summary><ul>
 <li><a href="../entities/clip.html">CLIP 系列模型（CLIP Family）</a></li>
 <li><a href="../entities/clip-retrieval-benchmarks.html">图文检索与组合性评测集（Image-Text Retrieval Benchmarks）</a></li>
 <li><a href="../entities/colpali.html">ColPali 与视觉文档检索（ColPali）</a></li>
@@ -87,8 +87,8 @@
 <li><a href="../entities/sportsmot.html">SportsMOT</a></li>
 <li><a href="../entities/unified-image-generation-editing.html">图像生成与编辑统一建模</a></li>
 <li><a href="../entities/video-editing-understanding.html">视频编辑理解</a></li>
-</ul>
-<h2>判断</h2><ul>
+</ul></details>
+<details class="nav-group" open><summary data-count="8"><h2>判断</h2></summary><ul>
 <li><a class="active" aria-current="page" href="../claims/claim-current-models-still-struggle-to-understand-video-editing.html">通用 Vid-LLM 在视频剪辑元素识别、推理与功能判断上仍明显不足</a></li>
 <li><a href="../claims/claim-dit-is-becoming-the-default-scalable-generation-backbone.html">DiT 与 Transformer 风格去噪器已成为主要可扩展生成主干之一</a></li>
 <li><a href="../claims/claim-image-text-retrieval-baseline-and-specialization.html">双塔负责可扩展召回，细粒度模块负责精排与关系匹配</a></li>
@@ -97,8 +97,8 @@
 <li><a href="../claims/claim-image-text-retrieval-data-quality.html">图文检索的主要瓶颈仍包括数据质量、分布与概念覆盖</a></li>
 <li><a href="../claims/claim-image-text-retrieval-unified-embedding.html">统一多模态向量需要同时验证任务意图、跨域泛化与检索成本</a></li>
 <li><a href="../claims/claim-unified-models-may-outcompete-specialized-image-pipelines.html">统一图像模型已显示多任务与工作流优势，整体性能优势仍待验证</a></li>
-</ul>
-<h2>问题</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="12"><h2>问题</h2></summary><ul>
 <li><a href="../questions/question-badminton-stroke-correction-demo.html">羽毛球挥拍动作纠正 demo 应如何定义</a></li>
 <li><a href="../questions/question-data-vs-architecture-in-image-editing.html">图像编辑的进步主要来自数据扩展还是架构升级</a></li>
 <li><a href="../questions/question-dino-features-for-3dgs-semantics.html">DINO 密集特征如何迁移到三维高斯语义分割？</a></li>
@@ -111,42 +111,40 @@
 <li><a href="../questions/question-image-text-retrieval-unified-embedding.html">统一多模态向量是否真的能跨任务、跨语言泛化？</a></li>
 <li><a href="../questions/question-motion-defined-text-human-machine-gap.html">运动定义文字的人机差距</a></li>
 <li><a href="../questions/question-will-unified-image-models-sustain-their-advantage.html">统一图像模型与专用或模块化流水线如何分工</a></li>
-</ul>
+</ul></details>
 </nav>
     </div>
   </aside>
   <div class="nav-backdrop" data-nav-backdrop hidden></div>
   <main class="wiki-page" id="content" tabindex="-1">
-    <header class="page-tabs"><nav class="language-switch" aria-label="Language"><span class="language-switch-icon"><svg class="ui-icon" data-icon="languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><a class="selected-lang" href="../claims/claim-current-models-still-struggle-to-understand-video-editing.html">中文</a><a class="" href="../en/claims/claim-current-models-still-struggle-to-understand-video-editing.html">English</a></nav><div class="theme-switch" role="group" aria-label="外观" hidden><button type="button" data-theme-choice="system" aria-pressed="false" aria-label="跟随系统" title="跟随系统"><svg class="ui-icon" data-icon="monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></button><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="浅色" title="浅色"><svg class="ui-icon" data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="深色" title="深色"><svg class="ui-icon" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div><span class="selected" data-page-surface="article" aria-current="page"><svg class="ui-icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>正文</span></span><a href="../index.html" data-page-surface="graph"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg><span>研究地图</span></a><a href="../main.html" data-page-surface="portal"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>阅读入口</span></a><a href="#metadata"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>元数据</span></a></header>
+    <header class="page-tabs"><div class="reader-settings"><nav class="language-switch" aria-label="Language"><span class="language-switch-icon"><svg class="ui-icon" data-icon="languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><a class="selected-lang" href="../claims/claim-current-models-still-struggle-to-understand-video-editing.html">中文</a><a class="" href="../en/claims/claim-current-models-still-struggle-to-understand-video-editing.html">English</a></nav><div class="theme-switch" role="group" aria-label="外观" hidden><button type="button" data-theme-choice="system" aria-pressed="false" aria-label="跟随系统" title="跟随系统"><svg class="ui-icon" data-icon="monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></button><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="浅色" title="浅色"><svg class="ui-icon" data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="深色" title="深色"><svg class="ui-icon" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div></div><span class="selected" data-page-surface="article" aria-current="page"><svg class="ui-icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>正文</span></span><a href="../index.html" data-page-surface="graph"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg><span>研究地图</span></a><a href="../main.html" data-page-surface="portal"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>阅读入口</span></a><a href="../catalog.html" data-page-surface="catalog"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>论文目录</span></a></header>
     <article class="article-shell">
       
       <header class="article-header" data-motion="reveal">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">›</span><span>判断</span><span class="crumb-sep" aria-hidden="true">›</span><strong>通用 Vid-LLM 在视频剪辑元素识别、推理与功能判断上仍明显不足</strong></nav>
-        <p class="eyebrow">判断 · 更新于 2026-07-10</p>
+        <div class="reading-meta"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">›</span><span>判断</span><span class="crumb-sep" aria-hidden="true">›</span><strong>通用 Vid-LLM 在视频剪辑元素识别、推理与功能判断上仍明显不足</strong></nav><span class="eyebrow">更新于 2026-07-10</span></div>
         <h1><span class="title-main">通用 Vid-LLM 在视频剪辑元素识别、推理与功能判断上仍明显不足</span></h1>
         <p class="article-summary">VEU-Bench 显示通用 Vid-LLM 在剪辑元素识别、依据推理和叙事功能判断上仍有明显缺口；专门监督可以显著改善。</p>
         <p class="article-actions"><a class="btn btn-primary" href="../topics/video-editing.html">回到专题：视频编辑<span aria-hidden="true"> →</span></a></p>
-        <div class="tag-row"><a class="tag" href="../tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../tags.html#open-claim">#open-claim</a><a class="tag" href="../tags.html#video-editing">#video-editing</a><a class="tag" href="../tags.html#benchmarking">#benchmarking</a></div>
+
       </header>
       <div class="article-layout has-rail">
         <aside class="article-rail"><section class="claim-evidence-panel"><h2>证据状态</h2><p><span>判断状态</span><strong>持续复核</strong></p><div class="claim-evidence-counts"><div><span>支持证据</span><strong>1</strong></div><div><span>反对证据</span><strong>0</strong></div></div></section><details class="toc" open><summary><span class="summary-label"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>目录</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#审计结论">审计结论</a></li><li><a href="#命题">命题</a></li><li><a href="#直接支持证据-veu-bench">直接支持证据：VEU-Bench</a></li><li><a href="#相关但非判定性证据">相关但非判定性证据</a><ol><li class="toc-sub"><a href="#编辑执行与结果质量">编辑执行与结果质量</a></li><li class="toc-sub"><a href="#t2v-时间逻辑满足性">T2V 时间逻辑满足性</a></li><li class="toc-sub"><a href="#生成视频质量评测进展">生成视频质量评测进展</a></li></ol></li><li><a href="#边界条件">边界条件</a></li><li><a href="#阶段性评估">阶段性评估</a></li><li><a href="#相关页面">相关页面</a></li></ol></details></aside>
         <section class="article-content">
 <section class="claim-hero" data-motion="reveal">
-  <div><p class="section-kicker">当前判断</p><strong class="claim-status">有限支持 · 持续复核</strong><p>VEU-Bench 显示通用 Vid-LLM 在剪辑元素识别、依据推理和叙事功能判断上仍有明显缺口；专门监督可以显著改善。</p></div>
-  <div class="evidence-meter" aria-label="支持证据 1 / 反证与边界 0"><span style="--meter-width:100%"></span><small>1 / 0</small></div>
-</section>
+  <details class="claim-sources"><summary>对照支持与反对证据</summary>
 <section class="claim-evidence-ledger" data-motion="reveal">
   <div class="ledger-column ledger-support"><h2>支持证据 <span>1</span></h2><div class="relation-list"><a class="relation-row" href="../sources/2026-04-12-veu-bench.html"><span>VEU-Bench：通用 Vid-LLM 的视频剪辑元素理解基准</span><svg class="ui-icon relation-row-icon" data-icon="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></div>
   <div class="ledger-column ledger-against"><h2>反证与边界 <span>0</span></h2><div class="relation-list"><p class="evidence-empty">当前没有登记反证；保持开放复核。</p></div></div>
 </section>
-<section class="open-question-panel claim-open" data-motion="reveal"><p class="section-kicker">仍待验证</p><p>需要更多同规模、同预算、跨任务的受控比较，才能继续提升判断强度。</p></section>
-<h2 id="审计结论">审计结论</h2>
+  </details>
+</section>
+<section class="reading-lead"><h2 id="审计结论">审计结论</h2>
 <p><strong>Verdict：VEU-Bench 定义下的结论获得直接支持；跨任务外推仍需限制。</strong></p>
 <p>这里的“视频编辑理解”特指对已编辑视频中的镜头尺寸、角度、运动、速度、cut 和 transition 等剪辑元素进行识别、依据解释与叙事功能判断。它不等同于执行文本驱动的视频编辑，也不等同于评价编辑结果的感知质量或 T2V prompt 的形式化满足性。</p>
 <p>本页于 2026-07-10 按 VEU-Bench 及四篇邻近评测论文重新核验。详细审计见 <code>docs/evidence-audit/claim-semantic-audit-2026-07-10.md</code>。</p>
-<h2 id="命题">命题</h2>
+</section><div class="reading-tools"><span>章节 · 06</span><button hidden type="button" data-reading-toggle data-open="展开全文" data-close="收起全文">展开全文</button></div><details class="reading-section"><summary><h2 id="命题">命题</h2></summary><div class="reading-body">
 <p>VEU-Bench 测试的 11 个通用 Vid-LLM 在剪辑元素识别、推理和功能判断上仍有明显缺口。论文报告当前模型在推理与判断任务上的平均得分低于 2/5，部分模型在镜头速度和运动识别上甚至低于随机猜测。</p>
-<h2 id="直接支持证据-veu-bench">直接支持证据：VEU-Bench</h2>
+</div></details><details class="reading-section"><summary><h2 id="直接支持证据-veu-bench">直接支持证据：VEU-Bench</h2></summary><div class="reading-body">
 <p><a class="wikilink" href="../sources/2026-04-12-veu-bench.html">VEU-Bench：通用 Vid-LLM 的视频剪辑元素理解基准</a> 把视频剪辑元素理解组织为 19 个任务、10 个维度和识别/推理/判断三个层级：</p>
 <ul>
 <li>数据规模：30,000 个视频、49,536 个 QA；</li>
@@ -156,7 +154,7 @@
 <li>推理与判断任务的模型平均得分低于 2/5。</li>
 </ul>
 <p>这些结果直接支持“通用模型在该 benchmark 定义下仍有明显缺口”。Oscars 显著缩小差距，说明专门监督可以改善该能力。</p>
-<h2 id="相关但非判定性证据">相关但非判定性证据</h2>
+</div></details><details class="reading-section"><summary><h2 id="相关但非判定性证据">相关但非判定性证据</h2></summary><div class="reading-body">
 <h3 id="编辑执行与结果质量">编辑执行与结果质量</h3>
 <p><a class="wikilink" href="../sources/2026-04-14-five-bench.html">FiVE-Bench：细粒度视频编辑评测基准</a> 评测 7 个视频编辑生成方法的细粒度对象级编辑结果。最高 FiVE-Acc 仍低于 50，所有方法在对象移除任务上失败。该结果证明当前编辑执行仍困难，论文没有证明失败原因就是剪辑理解不足；VLM 与人工评分接近也说明有限范围内的结果判断可以自动化。</p>
 <h3 id="t2v-时间逻辑满足性">T2V 时间逻辑满足性</h3>
@@ -167,26 +165,27 @@
 <li><a class="wikilink" href="../sources/2026-04-14-video-bench.html">Video-Bench：人类偏好对齐的视频生成评测</a> 评测 T2V 生成质量与条件对齐，Human–Video-Bench 的平均 Krippendorff’s α 接近 Human–Human。</li>
 </ul>
 <p>这两篇论文说明生成视频 evaluator 正在进步，没有直接反驳通用 Vid-LLM 的剪辑语法理解缺口，因此从 <code>evidence_against</code> 移出。</p>
-<h2 id="边界条件">边界条件</h2>
+</div></details><details class="reading-section"><summary><h2 id="边界条件">边界条件</h2></summary><div class="reading-body">
 <ul>
 <li>结论限定于 VEU-Bench 的剪辑元素、依据解释和功能判断任务；</li>
 <li>结论对象是论文测试的通用 Vid-LLM；</li>
 <li>专门微调模型已经显示显著改善；</li>
 <li>仍需更多独立 benchmark 和真实剪辑工作流复核泛化性。</li>
 </ul>
-<h2 id="阶段性评估">阶段性评估</h2>
+</div></details><details class="reading-section"><summary><h2 id="阶段性评估">阶段性评估</h2></summary><div class="reading-body">
 <p><strong>对 VEU-Bench 定义下的通用模型短板为高置信；对“所有当前模型都无法真正理解视频编辑”的普遍外推不成立。</strong> 当前状态保持 <code>monitored</code>。</p>
-<h2 id="相关页面">相关页面</h2>
+</div></details><details class="reading-section"><summary><h2 id="相关页面">相关页面</h2></summary><div class="reading-body">
 <ul>
 <li><a class="wikilink" href="../topics/video-editing.html">视频编辑</a></li>
 <li><a class="wikilink" href="../topics/generative-model-evaluation.html">生成模型评测</a></li>
 <li><a class="wikilink" href="../entities/video-editing-understanding.html">视频编辑理解</a></li>
 <li><a class="wikilink" href="../questions/question-do-benchmarks-track-real-video-editing-understanding.html">现有评测是否真的刻画了视频编辑理解能力</a></li>
-</ul></section>
+</ul></div></details></section>
       </div>
       
-      <section class="related-box" id="related"><h2>关联页面</h2><div class="related-grid"><div class="related-group related-evidence_for"><h3>支持证据<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../sources/2026-04-12-veu-bench.html">VEU-Bench：通用 Vid-LLM 的视频剪辑元素理解基准</a></li></ul></div><div class="related-group related-related_topics"><h3>相关主题<span class="related-count">2</span></h3><ul><li><a class="wikilink" href="../topics/video-editing.html">视频编辑</a></li><li><a class="wikilink" href="../topics/generative-model-evaluation.html">生成模型评测</a></li></ul></div><div class="related-group related-related_entities"><h3>相关实体<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../entities/video-editing-understanding.html">视频编辑理解</a></li></ul></div></div></section>
-      <section class="backlinks-box" id="referenced-by"><h2>被引用<span class="related-count">8</span></h2><ul><li><a href="../entities/video-editing-understanding.html">视频编辑理解</a><span>实体</span></li><li><a href="../index.html">索引</a><span>入口</span></li><li><a href="../questions/question-do-benchmarks-track-real-video-editing-understanding.html">现有评测是否真的刻画了视频编辑理解能力</a><span>问题</span></li><li><a href="../sources/2026-04-12-veu-bench.html">VEU-Bench：通用 Vid-LLM 的视频剪辑元素理解基准</a><span>来源笔记</span></li><li><a href="../sources/2026-04-14-aigv-assessor.html">AIGV-Assessor：用大模型评测文本到视频生成感知质量</a><span>来源笔记</span></li><li><a href="../sources/2026-04-14-fatezero.html">FateZero：融合注意力做零样本文本视频编辑</a><span>来源笔记</span></li><li><a href="../sources/2026-04-14-five-bench.html">FiVE-Bench：细粒度视频编辑评测基准</a><span>来源笔记</span></li><li><a href="../sources/2026-04-14-video-bench.html">Video-Bench：人类偏好对齐的视频生成评测</a><span>来源笔记</span></li></ul></section>
+      <details class="reading-extra"><summary>关联与来源</summary><section class="related-box" id="related"><h2>关联页面</h2><div class="related-grid"><div class="related-group related-evidence_for"><h3>支持证据<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../sources/2026-04-12-veu-bench.html">VEU-Bench：通用 Vid-LLM 的视频剪辑元素理解基准</a></li></ul></div><div class="related-group related-related_topics"><h3>相关主题<span class="related-count">2</span></h3><ul><li><a class="wikilink" href="../topics/video-editing.html">视频编辑</a></li><li><a class="wikilink" href="../topics/generative-model-evaluation.html">生成模型评测</a></li></ul></div><div class="related-group related-related_entities"><h3>相关实体<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../entities/video-editing-understanding.html">视频编辑理解</a></li></ul></div></div></section></details>
+      <details class="reading-extra"><summary>引用本文</summary><section class="backlinks-box" id="referenced-by"><h2>被引用<span class="related-count">8</span></h2><ul><li><a href="../entities/video-editing-understanding.html">视频编辑理解</a><span>实体</span></li><li><a href="../index.html">索引</a><span>入口</span></li><li><a href="../questions/question-do-benchmarks-track-real-video-editing-understanding.html">现有评测是否真的刻画了视频编辑理解能力</a><span>问题</span></li><li><a href="../sources/2026-04-12-veu-bench.html">VEU-Bench：通用 Vid-LLM 的视频剪辑元素理解基准</a><span>来源笔记</span></li><li><a href="../sources/2026-04-14-aigv-assessor.html">AIGV-Assessor：用大模型评测文本到视频生成感知质量</a><span>来源笔记</span></li><li><a href="../sources/2026-04-14-fatezero.html">FateZero：融合注意力做零样本文本视频编辑</a><span>来源笔记</span></li><li><a href="../sources/2026-04-14-five-bench.html">FiVE-Bench：细粒度视频编辑评测基准</a><span>来源笔记</span></li><li><a href="../sources/2026-04-14-video-bench.html">Video-Bench：人类偏好对齐的视频生成评测</a><span>来源笔记</span></li></ul></section></details>
+      <details class="reading-extra"><summary>标签</summary><div class="tag-row"><a class="tag" href="../tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../tags.html#open-claim">#open-claim</a><a class="tag" href="../tags.html#video-editing">#video-editing</a><a class="tag" href="../tags.html#benchmarking">#benchmarking</a></div></details>
       <details class="metadata-box" id="metadata"><summary><span class="summary-label"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>元数据</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><pre>{
   &quot;id&quot;: &quot;claim-current-models-still-struggle-to-understand-video-editing&quot;,
   &quot;type&quot;: &quot;claim&quot;,

@@ -27,30 +27,30 @@
   <meta name="twitter:image" content="https://wiki.garyko.com/assets/og-card.png">
   <title>LoL：缓解流式视频的汇聚帧回退，不等于解决长期记忆 · llmwiki</title>
   <script>try{var r=document.documentElement,t=localStorage.getItem('llmwiki.theme');if(t==='light'||t==='dark')r.dataset.theme=t;if(localStorage.getItem('llmwiki.sidebarCollapsed')==='true')r.classList.add('sidebar-collapsed')}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/wiki.css?v=20260927-theme-switch-v17">
-  <script defer src="../assets/wiki.js?v=20260927-theme-switch-v17"></script>
+  <link rel="stylesheet" href="../assets/wiki.css?v=20261214-reader-v18">
+  <script defer src="../assets/wiki.js?v=20261214-reader-v18"></script>
   <noscript><style>.wiki-sidebar{position:static;transform:none;visibility:visible;width:auto;height:auto}.menu-toggle{display:none}</style></noscript>
 </head>
-<body class="kind-source" data-page="{&quot;slug&quot;: &quot;sources/2026-09-16-lol&quot;, &quot;title&quot;: &quot;LoL：缓解流式视频的汇聚帧回退，不等于解决长期记忆&quot;, &quot;title_en&quot;: &quot;LoL: Longer than Longer, Scaling Video Generation to Hour&quot;, &quot;kind&quot;: &quot;source&quot;, &quot;tags&quot;: [&quot;near-cvpr-2025&quot;, &quot;video-generation&quot;, &quot;diffusion&quot;, &quot;primary-source&quot;], &quot;lang&quot;: &quot;zh&quot;}" data-lang="zh" data-asset-version="20260927-theme-switch-v17">
+<body class="kind-source" data-page="{&quot;slug&quot;: &quot;sources/2026-09-16-lol&quot;, &quot;title&quot;: &quot;LoL：缓解流式视频的汇聚帧回退，不等于解决长期记忆&quot;, &quot;title_en&quot;: &quot;LoL: Longer than Longer, Scaling Video Generation to Hour&quot;, &quot;kind&quot;: &quot;source&quot;, &quot;tags&quot;: [&quot;near-cvpr-2025&quot;, &quot;video-generation&quot;, &quot;diffusion&quot;, &quot;primary-source&quot;], &quot;lang&quot;: &quot;zh&quot;}" data-lang="zh" data-asset-version="20261214-reader-v18">
   <a class="skip-link" href="#content">跳到正文</a>
   <header class="mobile-topbar">
-    <a class="brand" href="../index.html"><span class="brand-mark">L</span><span><strong>LLMWIKI</strong></span></a>
+    <a class="brand" href="../index.html"><span class="brand-mark"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg></span><span><strong>LLMWiki</strong></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar" aria-label="菜单" title="菜单" data-menu-label="菜单" data-close-label="关闭菜单"><svg class="ui-icon menu-icon menu-icon--open" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="ui-icon menu-icon menu-icon--close" data-icon="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="menu-toggle-label">菜单</span></button>
   </header>
   <aside class="wiki-sidebar" id="wiki-sidebar">
     <button class="sidebar-collapse-toggle" type="button" aria-expanded="true" aria-controls="sidebar-panel" aria-label="折叠左侧导航" title="折叠左侧导航" data-collapse-label="折叠左侧导航" data-expand-label="展开左侧导航"><svg class="ui-icon sidebar-icon sidebar-icon--collapse" data-icon="panel-left-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg><svg class="ui-icon sidebar-icon sidebar-icon--expand" data-icon="panel-left-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg></button>
-    <a class="brand" href="../index.html"><span class="brand-mark">L</span><span><strong>LLMWIKI</strong><em>研究百科</em></span></a>
+    <a class="brand" href="../index.html"><span class="brand-mark"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg></span><span><strong>LLMWiki</strong><em>研究百科</em></span></a>
     <div class="sidebar-panel" id="sidebar-panel">
-      <form class="search-box" role="search"><label class="visually-hidden" for="site-search">搜索 llmwiki</label><svg class="ui-icon search-icon" data-icon="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="site-search" type="search" placeholder="搜索 llmwiki" autocomplete="off"><div id="search-results" class="search-results"></div><p id="search-status" class="visually-hidden" role="status" aria-live="polite"></p></form>
+      <form class="search-box" role="search"><label class="visually-hidden" for="site-search">搜索论文与主题</label><svg class="ui-icon search-icon" data-icon="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="site-search" type="search" placeholder="搜索论文与主题" autocomplete="off"><div id="search-results" class="search-results"></div><p id="search-status" class="visually-hidden" role="status" aria-live="polite"></p></form>
       <nav class="sidebar-nav">
-<h2>入口</h2><ul>
-<li><a href="../catalog.html">完整论文目录</a></li>
-<li><a href="../index.html">研究地图</a></li>
-<li><a href="../llm-wiki.html">LLM Wiki</a></li>
-<li><a href="../main.html">阅读入口</a></li>
-<li><a href="../tags.html">标签</a></li>
+<ul class="nav-shortcuts">
+<li><a href="../index.html"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg>研究地图</a></li>
+<li><a href="../main.html"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg>阅读入口</a></li>
+<li><a href="../catalog.html"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg>论文目录</a></li>
+<li><a href="../tags.html"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>标签</a></li>
+<li><a href="../llm-wiki.html"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg>关于 LLM Wiki</a></li>
 </ul>
-<h2>基础概念</h2><ul>
+<details class="nav-group"><summary data-count="8"><h2>基础概念</h2></summary><ul>
 <li><a href="../topics/computer-vision-overview.html"><span class="nav-title-primary">计算机视觉概览</span><span class="nav-title-translation" lang="en">（Computer Vision Overview）</span></a></li>
 <li><a href="../topics/datasets-metrics-and-benchmark-reliability.html"><span class="nav-title-primary">数据与评测基础</span><span class="nav-title-translation" lang="en">（Datasets &amp; Evaluation）</span></a></li>
 <li><a href="../topics/diffusion-models.html"><span class="nav-title-primary">扩散模型</span><span class="nav-title-translation" lang="en">（Diffusion Models）</span></a></li>
@@ -59,8 +59,8 @@
 <li><a href="../topics/vision-language-foundations.html"><span class="nav-title-primary">视觉语言基础</span><span class="nav-title-translation" lang="en">（Vision-Language Foundations）</span></a></li>
 <li><a href="../topics/vision-task-foundations.html"><span class="nav-title-primary">核心视觉任务</span><span class="nav-title-translation" lang="en">（Core Vision Tasks）</span></a></li>
 <li><a href="../topics/visual-generation-foundations.html"><span class="nav-title-primary">视觉生成基础</span><span class="nav-title-translation" lang="en">（Visual Generation Foundations）</span></a></li>
-</ul>
-<h2>研究专题</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="12"><h2>研究专题</h2></summary><ul>
 <li><a href="../topics/3d-gaussian-splatting.html"><span class="nav-title-primary">三维高斯泼溅</span><span class="nav-title-translation" lang="en">（3D Gaussian Splatting）</span></a></li>
 <li><a href="../topics/diffusion-efficiency-engineering.html"><span class="nav-title-primary">扩散效率工程</span><span class="nav-title-translation" lang="en">（Diffusion Efficiency）</span></a></li>
 <li><a href="../topics/gaussian-image-representation.html"><span class="nav-title-primary">二维图像高斯表征</span><span class="nav-title-translation" lang="en">（Gaussian Image Representations）</span></a></li>
@@ -73,11 +73,11 @@
 <li><a href="../topics/video-generation.html"><span class="nav-title-primary">视频生成</span><span class="nav-title-translation" lang="en">（Video Generation）</span></a></li>
 <li><a href="../topics/video-understanding.html"><span class="nav-title-primary">视频理解</span><span class="nav-title-translation" lang="en">（Video Understanding）</span></a></li>
 <li><a href="../topics/vision-language.html"><span class="nav-title-primary">视觉语言</span><span class="nav-title-translation" lang="en">（Vision-Language）</span></a></li>
-</ul>
-<h2>应用路线</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="1"><h2>应用路线</h2></summary><ul>
 <li><a href="../topics/sports-ai-roadmap.html">体育 AI</a></li>
-</ul>
-<h2>实体</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="9"><h2>实体</h2></summary><ul>
 <li><a href="../entities/clip.html">CLIP 系列模型（CLIP Family）</a></li>
 <li><a href="../entities/clip-retrieval-benchmarks.html">图文检索与组合性评测集（Image-Text Retrieval Benchmarks）</a></li>
 <li><a href="../entities/colpali.html">ColPali 与视觉文档检索（ColPali）</a></li>
@@ -87,8 +87,8 @@
 <li><a href="../entities/sportsmot.html">SportsMOT</a></li>
 <li><a href="../entities/unified-image-generation-editing.html">图像生成与编辑统一建模</a></li>
 <li><a href="../entities/video-editing-understanding.html">视频编辑理解</a></li>
-</ul>
-<h2>判断</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="8"><h2>判断</h2></summary><ul>
 <li><a href="../claims/claim-current-models-still-struggle-to-understand-video-editing.html">通用 Vid-LLM 在视频剪辑元素识别、推理与功能判断上仍明显不足</a></li>
 <li><a href="../claims/claim-dit-is-becoming-the-default-scalable-generation-backbone.html">DiT 与 Transformer 风格去噪器已成为主要可扩展生成主干之一</a></li>
 <li><a href="../claims/claim-image-text-retrieval-baseline-and-specialization.html">双塔负责可扩展召回，细粒度模块负责精排与关系匹配</a></li>
@@ -97,8 +97,8 @@
 <li><a href="../claims/claim-image-text-retrieval-data-quality.html">图文检索的主要瓶颈仍包括数据质量、分布与概念覆盖</a></li>
 <li><a href="../claims/claim-image-text-retrieval-unified-embedding.html">统一多模态向量需要同时验证任务意图、跨域泛化与检索成本</a></li>
 <li><a href="../claims/claim-unified-models-may-outcompete-specialized-image-pipelines.html">统一图像模型已显示多任务与工作流优势，整体性能优势仍待验证</a></li>
-</ul>
-<h2>问题</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="12"><h2>问题</h2></summary><ul>
 <li><a href="../questions/question-badminton-stroke-correction-demo.html">羽毛球挥拍动作纠正 demo 应如何定义</a></li>
 <li><a href="../questions/question-data-vs-architecture-in-image-editing.html">图像编辑的进步主要来自数据扩展还是架构升级</a></li>
 <li><a href="../questions/question-dino-features-for-3dgs-semantics.html">DINO 密集特征如何迁移到三维高斯语义分割？</a></li>
@@ -111,37 +111,36 @@
 <li><a href="../questions/question-image-text-retrieval-unified-embedding.html">统一多模态向量是否真的能跨任务、跨语言泛化？</a></li>
 <li><a href="../questions/question-motion-defined-text-human-machine-gap.html">运动定义文字的人机差距</a></li>
 <li><a href="../questions/question-will-unified-image-models-sustain-their-advantage.html">统一图像模型与专用或模块化流水线如何分工</a></li>
-</ul>
+</ul></details>
 </nav>
     </div>
   </aside>
   <div class="nav-backdrop" data-nav-backdrop hidden></div>
   <main class="wiki-page" id="content" tabindex="-1">
-    <header class="page-tabs"><nav class="language-switch" aria-label="Language"><span class="language-switch-icon"><svg class="ui-icon" data-icon="languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><a class="selected-lang" href="../sources/2026-09-16-lol.html">中文</a><a class="" href="../en/sources/2026-09-16-lol.html">English</a></nav><div class="theme-switch" role="group" aria-label="外观" hidden><button type="button" data-theme-choice="system" aria-pressed="false" aria-label="跟随系统" title="跟随系统"><svg class="ui-icon" data-icon="monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></button><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="浅色" title="浅色"><svg class="ui-icon" data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="深色" title="深色"><svg class="ui-icon" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div><span class="selected" data-page-surface="article" aria-current="page"><svg class="ui-icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>正文</span></span><a href="../index.html" data-page-surface="graph"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg><span>研究地图</span></a><a href="../main.html" data-page-surface="portal"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>阅读入口</span></a><a href="#metadata"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>元数据</span></a></header>
+    <header class="page-tabs"><div class="reader-settings"><nav class="language-switch" aria-label="Language"><span class="language-switch-icon"><svg class="ui-icon" data-icon="languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><a class="selected-lang" href="../sources/2026-09-16-lol.html">中文</a><a class="" href="../en/sources/2026-09-16-lol.html">English</a></nav><div class="theme-switch" role="group" aria-label="外观" hidden><button type="button" data-theme-choice="system" aria-pressed="false" aria-label="跟随系统" title="跟随系统"><svg class="ui-icon" data-icon="monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></button><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="浅色" title="浅色"><svg class="ui-icon" data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="深色" title="深色"><svg class="ui-icon" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div></div><span class="selected" data-page-surface="article" aria-current="page"><svg class="ui-icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>正文</span></span><a href="../index.html" data-page-surface="graph"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg><span>研究地图</span></a><a href="../main.html" data-page-surface="portal"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>阅读入口</span></a><a href="../catalog.html" data-page-surface="catalog"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>论文目录</span></a></header>
     <article class="article-shell">
       
       <header class="article-header" data-motion="reveal">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">›</span><span>来源笔记</span><span class="crumb-sep" aria-hidden="true">›</span><strong>LoL：缓解流式视频的汇聚帧回退，不等于解决长期记忆</strong></nav>
-        <p class="eyebrow">来源笔记 · 更新于 2026-09-16</p>
+        <div class="reading-meta"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">›</span><span>来源笔记</span><span class="crumb-sep" aria-hidden="true">›</span><strong>LoL：缓解流式视频的汇聚帧回退，不等于解决长期记忆</strong></nav><span class="eyebrow">更新于 2026-09-16</span></div>
         <h1><span class="title-main">LoL</span><span class="title-subtitle">缓解流式视频的汇聚帧回退，不等于解决长期记忆</span></h1>
         
         <p class="article-actions"><a class="btn btn-primary" href="https://openaccess.thecvf.com/content/CVPR2026/html/Cui_LoL_Longer_than_Longer_Scaling_Video_Generation_to_Hour_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer">阅读原论文<span aria-hidden="true"> ↗</span></a></p>
-        <div class="tag-row"><a class="tag" href="../tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../tags.html#video-generation">#video-generation</a><a class="tag" href="../tags.html#diffusion">#diffusion</a><a class="tag" href="../tags.html#primary-source">#primary-source</a></div>
+
       </header>
       <div class="article-layout has-rail">
-        <aside class="article-rail"><section class="evidence-card source-panel" data-motion="reveal"><dl class="source-fact-grid"><div class="source-fact"><dt>会议 / 来源</dt><dd>CVPR 2026</dd></div><div class="source-fact"><dt>发表日期</dt><dd>2026-06-01</dd></div><div class="source-fact"><dt>资料加入日期</dt><dd>2026-09-16</dd></div><div class="source-fact"><dt>来源类型</dt><dd>paper</dd></div></dl><div class="source-audit"><strong>审核深度</strong><div><span class="source-audit-badge">来源元数据已核验</span><span class="source-audit-badge">全文文本可检索</span><span class="source-audit-badge">全文深分析</span></div></div><div class="source-link-row"><a class="source-link source-link-paper" href="https://openaccess.thecvf.com/content/CVPR2026/html/Cui_LoL_Longer_than_Longer_Scaling_Video_Generation_to_Hour_CVPR_2026_paper.html" title="https://openaccess.thecvf.com/content/CVPR2026/html/Cui_LoL_Longer_than_Longer_Scaling_Video_Generation_to_Hour_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer"><span>论文原文</span><strong>openaccess.thecvf.com · Cui_LoL_Longer_than_Longer_Scal…</strong></a><a class="source-link source-link-pdf" href="https://openaccess.thecvf.com/content/CVPR2026/papers/Cui_LoL_Longer_than_Longer_Scaling_Video_Generation_to_Hour_CVPR_2026_paper.pdf" title="https://openaccess.thecvf.com/content/CVPR2026/papers/Cui_LoL_Longer_than_Longer_Scaling_Video_Generation_to_Hour_CVPR_2026_paper.pdf" target="_blank" rel="noopener noreferrer"><span>PDF</span><strong>openaccess.thecvf.com · Cui_LoL_Longer_than_Longer_Scal…</strong></a><a class="source-link source-link-code" href="https://github.com/justincui03/LoL" title="https://github.com/justincui03/LoL" target="_blank" rel="noopener noreferrer"><span>代码仓库</span><strong>github.com · LoL</strong></a></div></section><details class="toc" open><summary><span class="summary-label"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>目录</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#一句话结论">一句话结论</a></li><li><a href="#问题定义">问题定义</a></li><li><a href="#方法概述">方法概述</a></li><li><a href="#关键发现">关键发现</a><ol><li class="toc-sub"><a href="#重复与动态必须联合验收">重复与动态必须联合验收</a></li><li class="toc-sub"><a href="#表间基线不能直接合并">表间基线不能直接合并</a></li><li class="toc-sub"><a href="#消融支持特定机制-但不是普遍定理">消融支持特定机制，但不是普遍定理</a></li></ol></li><li><a href="#局限或疑问">局限或疑问</a></li><li><a href="#原始链接">原始链接</a></li><li><a href="#相关页面">相关页面</a></li><li><a href="#备注">备注</a></li></ol></details></aside>
-        <section class="article-content"><h2 id="一句话结论">一句话结论</h2>
+        <aside class="article-rail"><section class="evidence-card source-panel" data-motion="reveal"><div class="source-audit"><strong>审核深度</strong><div><span class="source-audit-badge">来源元数据已核验</span><span class="source-audit-badge">全文文本可检索</span><span class="source-audit-badge">全文深分析</span></div></div><details class="paper-info" open><summary>论文信息与链接</summary><dl class="source-fact-grid"><div class="source-fact"><dt>会议 / 来源</dt><dd>CVPR 2026</dd></div><div class="source-fact"><dt>发表日期</dt><dd>2026-06-01</dd></div><div class="source-fact"><dt>资料加入日期</dt><dd>2026-09-16</dd></div><div class="source-fact"><dt>来源类型</dt><dd>paper</dd></div></dl><div class="source-link-row"><a class="source-link source-link-paper" href="https://openaccess.thecvf.com/content/CVPR2026/html/Cui_LoL_Longer_than_Longer_Scaling_Video_Generation_to_Hour_CVPR_2026_paper.html" title="https://openaccess.thecvf.com/content/CVPR2026/html/Cui_LoL_Longer_than_Longer_Scaling_Video_Generation_to_Hour_CVPR_2026_paper.html" target="_blank" rel="noopener noreferrer"><span>论文原文</span><strong>openaccess.thecvf.com · Cui_LoL_Longer_than_Longer_Scal…</strong></a><a class="source-link source-link-pdf" href="https://openaccess.thecvf.com/content/CVPR2026/papers/Cui_LoL_Longer_than_Longer_Scaling_Video_Generation_to_Hour_CVPR_2026_paper.pdf" title="https://openaccess.thecvf.com/content/CVPR2026/papers/Cui_LoL_Longer_than_Longer_Scaling_Video_Generation_to_Hour_CVPR_2026_paper.pdf" target="_blank" rel="noopener noreferrer"><span>PDF</span><strong>openaccess.thecvf.com · Cui_LoL_Longer_than_Longer_Scal…</strong></a><a class="source-link source-link-code" href="https://github.com/justincui03/LoL" title="https://github.com/justincui03/LoL" target="_blank" rel="noopener noreferrer"><span>代码仓库</span><strong>github.com · LoL</strong></a></div></details></section><details class="toc" open><summary><span class="summary-label"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>目录</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#一句话结论">一句话结论</a></li><li><a href="#问题定义">问题定义</a></li><li><a href="#方法概述">方法概述</a></li><li><a href="#关键发现">关键发现</a><ol><li class="toc-sub"><a href="#重复与动态必须联合验收">重复与动态必须联合验收</a></li><li class="toc-sub"><a href="#表间基线不能直接合并">表间基线不能直接合并</a></li><li class="toc-sub"><a href="#消融支持特定机制-但不是普遍定理">消融支持特定机制，但不是普遍定理</a></li></ol></li><li><a href="#局限或疑问">局限或疑问</a></li><li><a href="#原始链接">原始链接</a></li><li><a href="#相关页面">相关页面</a></li><li><a href="#备注">备注</a></li></ol></details></aside>
+        <section class="article-content"><section class="reading-lead"><h2 id="一句话结论">一句话结论</h2>
 <p>LoL用多头旋转位置编码扰动（multi-head RoPE jitter）降低指定流式视频模型对初始汇聚帧的突然回退，同时保留较高动态；75/100秒定量结果、12小时演示和长期语义记忆必须分别看待。</p>
-<h2 id="问题定义">问题定义</h2>
+</section><div class="reading-tools"><span>章节 · 07</span><button hidden type="button" data-reading-toggle data-open="展开全文" data-close="收起全文">展开全文</button></div><details class="reading-section"><summary><h2 id="问题定义">问题定义</h2></summary><div class="reading-body">
 <p>LongLive和Self-Forcing++保留初始注意力汇聚帧（attention sink frames）的KV，提升局部自回归生成的稳定性，却会在特定latent位置重新生成初始内容。论文称之为汇聚帧塌缩（sink-collapse），与一般模糊、曝光漂移、身份遗忘或事件断裂不是同一个失效维度（§3.2，图2/3）。</p>
-<h2 id="方法概述">方法概述</h2>
+</div></details><details class="reading-section"><summary><h2 id="方法概述">方法概述</h2></summary><div class="reading-body">
 <ol>
 <li><strong>定位失效：</strong>对sink的归一化L2距离骤降，伴随多时间频率相位集中及多个attention heads同时关注sink；不同prompt在类似位置回退。</li>
 <li><strong>错开各头：</strong>算法1让每头的RoPE base围绕10000独立扰动，θ_h=θ_0(1+σε_h)，ε_h取均匀分布；σ=0.8为经验折中。不额外训练。</li>
 <li><strong>流式延伸：</strong>动态生成RoPE和噪声，保留局部注意力，因果VAE滑窗解码，绕开原实现1024 latent位置及整段解码限制（§3.4）。这是一种运行机制，不是无限质量保证。</li>
 </ol>
 <p>设置为1.3B底座、local window 12、sink 3，chunk 3；正文指latent帧，不能理解为只有三个空间token。算法未提供可运行缓存实现，扰动采样与KV一致性仍待代码复核。</p>
-<h2 id="关键发现">关键发现</h2>
+</div></details><details class="reading-section"><summary><h2 id="关键发现">关键发现</h2></summary><div class="reading-body">
 <h3 id="重复与动态必须联合验收">重复与动态必须联合验收</h3>
 <p>128条MovieGen提示、VBench式指标；表1为100秒，以下为论文原值。Sink-Collapse Max/Avg衡量L2距离下降，不是失败率百分比。</p>
 <table><thead><tr><th>方法</th><th>Collapse Max↓</th><th>Collapse Avg↓</th><th>Dynamic↑</th><th>Temporal</th><th>Text</th></tr></thead><tbody><tr><td>LongLive PE</td><td>73.06</td><td>30.54</td><td>34.62</td><td>88.56</td><td>28.09</td></tr><tr><td>LongLive LoL</td><td>16.67</td><td>3.93</td><td>35.27</td><td>88.69</td><td>27.80</td></tr><tr><td>LongLive PI</td><td>4.97</td><td>2.27</td><td>0.35</td><td>85.25</td><td>24.62</td></tr><tr><td>Self-Forcing++ PE</td><td>68.07</td><td>34.11</td><td>83.32</td><td>93.14</td><td>27.62</td></tr><tr><td>Self-Forcing++ LoL</td><td>22.70</td><td>6.12</td><td>81.20</td><td>92.91</td><td>27.38</td></tr><tr><td>Self-Forcing++ PI</td><td>17.07</td><td>2.62</td><td>1.95</td><td>84.66</td><td>26.51</td></tr></tbody></table>
@@ -153,7 +152,7 @@
 <p><img src="../raw/ingest/2026-09-16-lol/page-previews/page-07.png" alt="官方表2：异构基线与口径边界" loading="lazy"></p>
 <h3 id="消融支持特定机制-但不是普遍定理">消融支持特定机制，但不是普遍定理</h3>
 <p>图5单频及邻近频率修正未消除回退；图6统一改base主要移动回退位置；图7扰动太小不足、太大损害运动/质量；图8扰动更多头更有效，并对头比例试验给三随机种子标准差。只有后者明确三种子，不应把其不确定性报告推广至全部实验。</p>
-<h2 id="局限或疑问">局限或疑问</h2>
+</div></details><details class="reading-section"><summary><h2 id="局限或疑问">局限或疑问</h2></summary><div class="reading-body">
 <ul>
 <li><strong>时长不等于记忆：</strong>主表是75/100秒，尚未越过论文所述原实现约4分15秒的位置上限；图1和补充ZIP给12小时快放演示，不含小时级多提示多种子质量曲线或身份/事件记忆测试。§6明确长期记忆仍难。</li>
 <li><strong>指标不等于语义失败：</strong>sink-L2骤降不区分不合理复制与合理回访，缺完整可执行的归一化/下降窗口定义；不能换算崩溃概率。静态高一致性亦可掩盖低动态。</li>
@@ -163,7 +162,7 @@
 <li><strong>实现未交付：</strong>2026-09-16核验作者仓库commit <code>245c8440665f4b109d2c138839df8edfb68856f2</code>，完整tree只有README与GIF，无LoL推理/评测代码。官方ZIP是视频示例，无补充PDF或脚本；本轮只核验目录/CRC，未完整观看小时级内容。</li>
 </ul>
 <p>最有决策价值的下一步：固定原模型/PE/LoL设置，在100秒、超过1024 latent位置及小时级多长度上联合测首次回退、动态、身份重现、事件顺序与成本，按prompt聚类报告不确定性，并加入合法回访负对照。</p>
-<h2 id="原始链接">原始链接</h2>
+</div></details><details class="reading-section"><summary><h2 id="原始链接">原始链接</h2></summary><div class="reading-body">
 <ul>
 <li><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Cui_LoL_Longer_than_Longer_Scaling_Video_Generation_to_Hour_CVPR_2026_paper.html">CVF正式论文页</a></li>
 <li><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Cui_LoL_Longer_than_Longer_Scaling_Video_Generation_to_Hour_CVPR_2026_paper.pdf">官方11页PDF</a></li>
@@ -171,17 +170,18 @@
 <li><a href="https://github.com/justincui03/LoL">作者仓库</a> / <a href="https://github.com/justincui03/LoL/tree/245c8440665f4b109d2c138839df8edfb68856f2">核验固定版本</a></li>
 <li><a href="https://arxiv.org/abs/2601.16914">arXiv版本记录</a>：本轮显示v1；正式DOI官方页未列，不以arXiv DOI替代。</li>
 </ul>
-<h2 id="相关页面">相关页面</h2>
+</div></details><details class="reading-section"><summary><h2 id="相关页面">相关页面</h2></summary><div class="reading-body">
 <ul>
 <li><a class="wikilink" href="../topics/video-generation.html">视频生成</a>：流式执行、无回退与长期记忆三层验收。</li>
 <li><a class="wikilink" href="../sources/2026-04-12-streamingt2v.html">StreamingT2V：一致、动态、可扩展的长视频文本生成</a>：长短期记忆的邻近路线，不构成本论文同条件对照。</li>
 </ul>
-<h2 id="备注">备注</h2>
-<p>完整独立审计和页码定位保存在raw条目analysis.md。源文件与提取文本均保留；本文解释不替代原始证据，未将预印本参考文献自动纳入正式语料。</p></section>
+</div></details><details class="reading-section"><summary><h2 id="备注">备注</h2></summary><div class="reading-body">
+<p>完整独立审计和页码定位保存在raw条目analysis.md。源文件与提取文本均保留；本文解释不替代原始证据，未将预印本参考文献自动纳入正式语料。</p></div></details></section>
       </div>
       
-      <section class="related-box" id="related"><h2>关联页面</h2><div class="related-grid"><div class="related-group related-topics"><h3>相关主题<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../topics/video-generation.html">视频生成</a></li></ul></div></div></section>
-      <section class="backlinks-box" id="referenced-by"><h2>被引用<span class="related-count">2</span></h2><ul><li><a href="../index.html">索引</a><span>入口</span></li><li><a href="../topics/video-generation.html">视频生成</a><span>主题</span></li></ul></section>
+      <details class="reading-extra"><summary>关联与来源</summary><section class="related-box" id="related"><h2>关联页面</h2><div class="related-grid"><div class="related-group related-topics"><h3>相关主题<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../topics/video-generation.html">视频生成</a></li></ul></div></div></section></details>
+      <details class="reading-extra"><summary>引用本文</summary><section class="backlinks-box" id="referenced-by"><h2>被引用<span class="related-count">2</span></h2><ul><li><a href="../index.html">索引</a><span>入口</span></li><li><a href="../topics/video-generation.html">视频生成</a><span>主题</span></li></ul></section></details>
+      <details class="reading-extra"><summary>标签</summary><div class="tag-row"><a class="tag" href="../tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../tags.html#video-generation">#video-generation</a><a class="tag" href="../tags.html#diffusion">#diffusion</a><a class="tag" href="../tags.html#primary-source">#primary-source</a></div></details>
       <details class="metadata-box" id="metadata"><summary><span class="summary-label"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>元数据</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><pre>{
   &quot;id&quot;: &quot;2026-09-16-lol&quot;,
   &quot;type&quot;: &quot;source&quot;,

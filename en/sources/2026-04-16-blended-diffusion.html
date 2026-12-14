@@ -27,30 +27,30 @@
   <meta name="twitter:image" content="https://wiki.garyko.com/assets/og-card.png">
   <title>Blended Diffusion：在像素扩散过程中逐步混合文本编辑前景与原图背景 · llmwiki</title>
   <script>try{var r=document.documentElement,t=localStorage.getItem('llmwiki.theme');if(t==='light'||t==='dark')r.dataset.theme=t;if(localStorage.getItem('llmwiki.sidebarCollapsed')==='true')r.classList.add('sidebar-collapsed')}catch(e){}</script>
-  <link rel="stylesheet" href="../../assets/wiki.css?v=20260927-theme-switch-v17">
-  <script defer src="../../assets/wiki.js?v=20260927-theme-switch-v17"></script>
+  <link rel="stylesheet" href="../../assets/wiki.css?v=20261214-reader-v18">
+  <script defer src="../../assets/wiki.js?v=20261214-reader-v18"></script>
   <noscript><style>.wiki-sidebar{position:static;transform:none;visibility:visible;width:auto;height:auto}.menu-toggle{display:none}</style></noscript>
 </head>
-<body class="kind-source" data-page="{&quot;slug&quot;: &quot;sources/2026-04-16-blended-diffusion&quot;, &quot;title&quot;: &quot;Blended Diffusion：在像素扩散过程中逐步混合文本编辑前景与原图背景&quot;, &quot;title_en&quot;: &quot;Blended Diffusion：在像素扩散过程中逐步混合文本编辑前景与原图背景&quot;, &quot;kind&quot;: &quot;source&quot;, &quot;tags&quot;: [&quot;near-cvpr-2025&quot;, &quot;image-editing&quot;, &quot;diffusion&quot;, &quot;conditioning&quot;, &quot;primary-source&quot;], &quot;lang&quot;: &quot;en&quot;}" data-lang="en" data-asset-version="20260927-theme-switch-v17">
+<body class="kind-source" data-page="{&quot;slug&quot;: &quot;sources/2026-04-16-blended-diffusion&quot;, &quot;title&quot;: &quot;Blended Diffusion：在像素扩散过程中逐步混合文本编辑前景与原图背景&quot;, &quot;title_en&quot;: &quot;Blended Diffusion：在像素扩散过程中逐步混合文本编辑前景与原图背景&quot;, &quot;kind&quot;: &quot;source&quot;, &quot;tags&quot;: [&quot;near-cvpr-2025&quot;, &quot;image-editing&quot;, &quot;diffusion&quot;, &quot;conditioning&quot;, &quot;primary-source&quot;], &quot;lang&quot;: &quot;en&quot;}" data-lang="en" data-asset-version="20261214-reader-v18">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="mobile-topbar">
-    <a class="brand" href="../../en/index.html"><span class="brand-mark">L</span><span><strong>LLMWIKI</strong></span></a>
+    <a class="brand" href="../../en/index.html"><span class="brand-mark"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg></span><span><strong>LLMWiki</strong></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar" aria-label="Menu" title="Menu" data-menu-label="Menu" data-close-label="Close menu"><svg class="ui-icon menu-icon menu-icon--open" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="ui-icon menu-icon menu-icon--close" data-icon="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="menu-toggle-label">Menu</span></button>
   </header>
   <aside class="wiki-sidebar" id="wiki-sidebar">
     <button class="sidebar-collapse-toggle" type="button" aria-expanded="true" aria-controls="sidebar-panel" aria-label="Collapse sidebar" title="Collapse sidebar" data-collapse-label="Collapse sidebar" data-expand-label="Expand sidebar"><svg class="ui-icon sidebar-icon sidebar-icon--collapse" data-icon="panel-left-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg><svg class="ui-icon sidebar-icon sidebar-icon--expand" data-icon="panel-left-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg></button>
-    <a class="brand" href="../../en/index.html"><span class="brand-mark">L</span><span><strong>LLMWIKI</strong><em>Research Encyclopedia</em></span></a>
+    <a class="brand" href="../../en/index.html"><span class="brand-mark"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg></span><span><strong>LLMWiki</strong><em>Research Encyclopedia</em></span></a>
     <div class="sidebar-panel" id="sidebar-panel">
       <form class="search-box" role="search"><label class="visually-hidden" for="site-search">Search llmwiki</label><svg class="ui-icon search-icon" data-icon="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="site-search" type="search" placeholder="Search llmwiki" autocomplete="off"><div id="search-results" class="search-results"></div><p id="search-status" class="visually-hidden" role="status" aria-live="polite"></p></form>
       <nav class="sidebar-nav">
-<h2>Entry</h2><ul>
-<li><a href="../../en/catalog.html">Full paper catalog</a></li>
-<li><a href="../../en/index.html">Research map</a></li>
-<li><a href="../../en/llm-wiki.html">LLM Wiki Pattern</a></li>
-<li><a href="../../en/main.html">Reading portal</a></li>
-<li><a href="../../en/tags.html">Tags</a></li>
+<ul class="nav-shortcuts">
+<li><a href="../../en/index.html"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg>Research map</a></li>
+<li><a href="../../en/main.html"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg>Reading portal</a></li>
+<li><a href="../../en/catalog.html"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg>Full paper catalog</a></li>
+<li><a href="../../en/tags.html"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Tags</a></li>
+<li><a href="../../en/llm-wiki.html"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg>About LLM Wiki</a></li>
 </ul>
-<h2>Foundations</h2><ul>
+<details class="nav-group"><summary data-count="8"><h2>Foundations</h2></summary><ul>
 <li><a href="../../en/topics/computer-vision-overview.html">Computer Vision Overview</a></li>
 <li><a href="../../en/topics/datasets-metrics-and-benchmark-reliability.html">Datasets &amp; Evaluation</a></li>
 <li><a href="../../en/topics/diffusion-models.html">Diffusion Models</a></li>
@@ -59,8 +59,8 @@
 <li><a href="../../en/topics/vision-language-foundations.html">Vision-Language Foundations</a></li>
 <li><a href="../../en/topics/vision-task-foundations.html">Core Vision Tasks</a></li>
 <li><a href="../../en/topics/visual-generation-foundations.html">Visual Generation Foundations</a></li>
-</ul>
-<h2>Research topics</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="12"><h2>Research topics</h2></summary><ul>
 <li><a href="../../en/topics/3d-gaussian-splatting.html">3D Gaussian Splatting</a></li>
 <li><a href="../../en/topics/diffusion-efficiency-engineering.html">Diffusion Efficiency</a></li>
 <li><a href="../../en/topics/gaussian-image-representation.html">Gaussian Image Representations</a></li>
@@ -73,11 +73,11 @@
 <li><a href="../../en/topics/video-generation.html">Video Generation</a></li>
 <li><a href="../../en/topics/video-understanding.html">Video Understanding</a></li>
 <li><a href="../../en/topics/vision-language.html">Vision-Language</a></li>
-</ul>
-<h2>Roadmaps</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="1"><h2>Roadmaps</h2></summary><ul>
 <li><a href="../../en/topics/sports-ai-roadmap.html">Sports AI</a></li>
-</ul>
-<h2>Entities</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="9"><h2>Entities</h2></summary><ul>
 <li><a href="../../en/entities/clip.html">CLIP 系列模型（CLIP Family）</a></li>
 <li><a href="../../en/entities/clip-retrieval-benchmarks.html">图文检索与组合性评测集（Image-Text Retrieval Benchmarks）</a></li>
 <li><a href="../../en/entities/colpali.html">ColPali 与视觉文档检索（ColPali）</a></li>
@@ -87,8 +87,8 @@
 <li><a href="../../en/entities/sportsmot.html">SportsMOT</a></li>
 <li><a href="../../en/entities/unified-image-generation-editing.html">图像生成与编辑统一建模</a></li>
 <li><a href="../../en/entities/video-editing-understanding.html">视频编辑理解</a></li>
-</ul>
-<h2>Claims</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="8"><h2>Claims</h2></summary><ul>
 <li><a href="../../en/claims/claim-current-models-still-struggle-to-understand-video-editing.html">General Vid-LLMs Still Struggle With Editing-Element Recognition, Reasoning, and Functional Judgment</a></li>
 <li><a href="../../en/claims/claim-dit-is-becoming-the-default-scalable-generation-backbone.html">DiT and Transformer-Style Denoisers Are Now Major Scalable Generative Backbones</a></li>
 <li><a href="../../en/claims/claim-image-text-retrieval-baseline-and-specialization.html">双塔负责可扩展召回，细粒度模块负责精排与关系匹配</a></li>
@@ -97,8 +97,8 @@
 <li><a href="../../en/claims/claim-image-text-retrieval-data-quality.html">图文检索的主要瓶颈仍包括数据质量、分布与概念覆盖</a></li>
 <li><a href="../../en/claims/claim-image-text-retrieval-unified-embedding.html">统一多模态向量需要同时验证任务意图、跨域泛化与检索成本</a></li>
 <li><a href="../../en/claims/claim-unified-models-may-outcompete-specialized-image-pipelines.html">Unified Image Models Show Multi-Task and Workflow Benefits; Overall Performance Leadership Remains Unverified</a></li>
-</ul>
-<h2>Questions</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="12"><h2>Questions</h2></summary><ul>
 <li><a href="../../en/questions/question-badminton-stroke-correction-demo.html">羽毛球挥拍动作纠正 demo 应如何定义</a></li>
 <li><a href="../../en/questions/question-data-vs-architecture-in-image-editing.html">图像编辑的进步主要来自数据扩展还是架构升级</a></li>
 <li><a href="../../en/questions/question-dino-features-for-3dgs-semantics.html">DINO 密集特征如何迁移到三维高斯语义分割？</a></li>
@@ -111,30 +111,29 @@
 <li><a href="../../en/questions/question-image-text-retrieval-unified-embedding.html">统一多模态向量是否真的能跨任务、跨语言泛化？</a></li>
 <li><a href="../../en/questions/question-motion-defined-text-human-machine-gap.html">Motion-Defined Text Gap</a></li>
 <li><a href="../../en/questions/question-will-unified-image-models-sustain-their-advantage.html">统一图像模型与专用或模块化流水线如何分工</a></li>
-</ul>
+</ul></details>
 </nav>
     </div>
   </aside>
   <div class="nav-backdrop" data-nav-backdrop hidden></div>
   <main class="wiki-page" id="content" tabindex="-1">
-    <header class="page-tabs"><nav class="language-switch" aria-label="Language"><span class="language-switch-icon"><svg class="ui-icon" data-icon="languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><a class="" href="../../sources/2026-04-16-blended-diffusion.html">中文</a><a class="selected-lang" href="../../en/sources/2026-04-16-blended-diffusion.html">English</a></nav><div class="theme-switch" role="group" aria-label="Appearance" hidden><button type="button" data-theme-choice="system" aria-pressed="false" aria-label="Follow system" title="Follow system"><svg class="ui-icon" data-icon="monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></button><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="ui-icon" data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="ui-icon" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div><span class="selected" data-page-surface="article" aria-current="page"><svg class="ui-icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Article</span></span><a href="../../en/index.html" data-page-surface="graph"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg><span>Research map</span></a><a href="../../en/main.html" data-page-surface="portal"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Reading portal</span></a><a href="#metadata"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>Metadata</span></a></header>
+    <header class="page-tabs"><div class="reader-settings"><nav class="language-switch" aria-label="Language"><span class="language-switch-icon"><svg class="ui-icon" data-icon="languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><a class="" href="../../sources/2026-04-16-blended-diffusion.html">中文</a><a class="selected-lang" href="../../en/sources/2026-04-16-blended-diffusion.html">English</a></nav><div class="theme-switch" role="group" aria-label="Appearance" hidden><button type="button" data-theme-choice="system" aria-pressed="false" aria-label="Follow system" title="Follow system"><svg class="ui-icon" data-icon="monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></button><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="ui-icon" data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="ui-icon" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div></div><span class="selected" data-page-surface="article" aria-current="page"><svg class="ui-icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Article</span></span><a href="../../en/index.html" data-page-surface="graph"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg><span>Research map</span></a><a href="../../en/main.html" data-page-surface="portal"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Reading portal</span></a><a href="../../en/catalog.html" data-page-surface="catalog"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>Full paper catalog</span></a></header>
     <article class="article-shell">
       
       <header class="article-header" data-motion="reveal">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../en/index.html">Main page</a><span class="crumb-sep" aria-hidden="true">›</span><span>Source note</span><span class="crumb-sep" aria-hidden="true">›</span><strong>Blended Diffusion：在像素扩散过程中逐步混合文本编辑前景与原图背景</strong></nav>
-        <p class="eyebrow">Source note · Updated 2026-07-12</p>
+        <div class="reading-meta"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../en/index.html">Main page</a><span class="crumb-sep" aria-hidden="true">›</span><span>Source note</span><span class="crumb-sep" aria-hidden="true">›</span><strong>Blended Diffusion：在像素扩散过程中逐步混合文本编辑前景与原图背景</strong></nav><span class="eyebrow">Updated 2026-07-12</span></div>
         <h1 lang="zh-CN"><span class="title-main">Blended Diffusion</span><span class="title-subtitle">在像素扩散过程中逐步混合文本编辑前景与原图背景</span></h1>
         
         <p class="article-actions"><a class="btn btn-primary" href="https://arxiv.org/abs/2111.14818" target="_blank" rel="noopener noreferrer">Read the paper<span aria-hidden="true"> ↗</span></a></p>
-        <div class="tag-row"><a class="tag" href="../../en/tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../../en/tags.html#image-editing">#image-editing</a><a class="tag" href="../../en/tags.html#diffusion">#diffusion</a><a class="tag" href="../../en/tags.html#conditioning">#conditioning</a><a class="tag" href="../../en/tags.html#primary-source">#primary-source</a></div>
+
       </header>
       <div class="article-layout has-rail">
-        <aside class="article-rail"><section class="evidence-card source-panel" data-motion="reveal"><dl class="source-fact-grid"><div class="source-fact"><dt>Venue / source</dt><dd>CVPR 2022</dd></div><div class="source-fact"><dt>Published</dt><dd>2021-11-29</dd></div><div class="source-fact"><dt>Ingested</dt><dd>2026-04-16</dd></div><div class="source-fact"><dt>Source type</dt><dd>paper</dd></div></dl><div class="source-audit"><strong>Review depth</strong><div><span class="source-audit-badge">Source metadata reviewed</span><span class="source-audit-badge">Full text searchable</span><span class="source-audit-badge">Full-paper analysis</span></div></div><div class="source-link-row"><a class="source-link source-link-paper" href="https://arxiv.org/abs/2111.14818" title="https://arxiv.org/abs/2111.14818" target="_blank" rel="noopener noreferrer"><span>Paper page</span><strong>arxiv.org · 2111.14818</strong></a><a class="source-link source-link-pdf" href="https://arxiv.org/pdf/2111.14818.pdf" title="https://arxiv.org/pdf/2111.14818.pdf" target="_blank" rel="noopener noreferrer"><span>PDF</span><strong>arxiv.org · 2111.14818.pdf</strong></a></div></section><details class="toc" open><summary><span class="summary-label"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>Contents</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#一句话结论">一句话结论</a></li><li><a href="#问题定义">问题定义</a></li><li><a href="#方法概述">方法概述</a></li><li><a href="#关键发现">关键发现</a></li><li><a href="#消融与成本">消融与成本</a></li><li><a href="#编辑保持边界">编辑保持边界</a></li><li><a href="#相关页面">相关页面</a></li><li><a href="#证据评估">证据评估</a></li></ol></details></aside>
-        <section class="article-content" lang="zh-CN"><p class="translation-notice" role="note">English translation pending — this page shows the Chinese original.</p><h2 id="一句话结论">一句话结论</h2>
+        <aside class="article-rail"><section class="evidence-card source-panel" data-motion="reveal"><div class="source-audit"><strong>Review depth</strong><div><span class="source-audit-badge">Source metadata reviewed</span><span class="source-audit-badge">Full text searchable</span><span class="source-audit-badge">Full-paper analysis</span></div></div><details class="paper-info" open><summary>Paper details and links</summary><dl class="source-fact-grid"><div class="source-fact"><dt>Venue / source</dt><dd>CVPR 2022</dd></div><div class="source-fact"><dt>Published</dt><dd>2021-11-29</dd></div><div class="source-fact"><dt>Ingested</dt><dd>2026-04-16</dd></div><div class="source-fact"><dt>Source type</dt><dd>paper</dd></div></dl><div class="source-link-row"><a class="source-link source-link-paper" href="https://arxiv.org/abs/2111.14818" title="https://arxiv.org/abs/2111.14818" target="_blank" rel="noopener noreferrer"><span>Paper page</span><strong>arxiv.org · 2111.14818</strong></a><a class="source-link source-link-pdf" href="https://arxiv.org/pdf/2111.14818.pdf" title="https://arxiv.org/pdf/2111.14818.pdf" target="_blank" rel="noopener noreferrer"><span>PDF</span><strong>arxiv.org · 2111.14818.pdf</strong></a></div></details></section><details class="toc" open><summary><span class="summary-label"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>Contents</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#一句话结论">一句话结论</a></li><li><a href="#问题定义">问题定义</a></li><li><a href="#方法概述">方法概述</a></li><li><a href="#关键发现">关键发现</a></li><li><a href="#消融与成本">消融与成本</a></li><li><a href="#编辑保持边界">编辑保持边界</a></li><li><a href="#相关页面">相关页面</a></li><li><a href="#证据评估">证据评估</a></li></ol></details></aside>
+        <section class="article-content" lang="zh-CN"><p class="translation-notice" role="note">English translation pending — this page shows the Chinese original.</p><section class="reading-lead"><h2 id="一句话结论">一句话结论</h2>
 <p>Blended Diffusion 用冻结的 ImageNet 像素 DDPM 与 CLIP 梯度，在每个反向扩散步把文本引导前景和原图同噪声级背景按 mask 混合；它以高推理成本换来 mask 外像素严格保持，是早期局部 diffusion editing 的清晰基线，而不是 inversion、latent diffusion 或 DiT 方法。</p>
-<h2 id="问题定义">问题定义</h2>
+</section><div class="reading-tools"><span>Sections · 07</span><button hidden type="button" data-reading-toggle data-open="Expand all" data-close="Collapse all">Expand all</button></div><details class="reading-section"><summary><h2 id="问题定义">问题定义</h2></summary><div class="reading-body">
 <p>输入真实图像、目标文本和二值 ROI mask，要求 mask 内发生语义编辑，mask 外保持原图，并让边界自然。单纯给局部 CLIP loss 加 soft background loss 会产生不可消除的编辑—保持 trade-off：背景权重低会全图漂移，权重高又压制前景改变。</p>
-<h2 id="方法概述">方法概述</h2>
+</div></details><details class="reading-section"><summary><h2 id="方法概述">方法概述</h2></summary><div class="reading-body">
 <ul>
 <li><strong>真实主干</strong>：Dhariwal–Nichol ImageNet 256×256 class-conditional improved DDPM 的卷积 U-Net；CLIP 只负责梯度 guidance 与候选排名。</li>
 <li><strong>逐步混合</strong>：每一步先得到文本引导前景 $x_{t-1,fg}$，再从原图采样同噪声级背景 $x_{t-1,bg}$：</li>
@@ -147,17 +146,17 @@
 <li><strong>抗 CLIP 捷径</strong>：对中间干净图预测做多次 projective augmentations，平均各视图的 CLIP 梯度，降低对抗纹理。</li>
 <li><strong>不是 inversion</strong>：输入仅经已知正向核加噪到编辑起点；不求可逆初始噪声，不优化模型或文本 embedding，但每步需要 CLIP 反向梯度。</li>
 </ul>
-<h2 id="关键发现">关键发现</h2>
+</div></details><details class="reading-section"><summary><h2 id="关键发现">关键发现</h2></summary><div class="reading-body">
 <p>用户研究按 1–5 分评价 Figure 5 的结果：</p>
 <table><thead><tr><th>方法</th><th>现实感 ↑</th><th>背景保持 ↑</th><th>文本匹配 ↑</th></tr></thead><tbody><tr><td>PaintByWord</td><td>3.31±1.38</td><td>3.25±1.33</td><td>3.14±1.31</td></tr><tr><td>Local CLIP GD</td><td>3.50±1.19</td><td>3.11±1.24</td><td>3.86±1.32</td></tr><tr><td>PaintByWord++</td><td>1.94±1.36</td><td>3.37±1.30</td><td>3.01±1.38</td></tr><tr><td><strong>Blended Diffusion</strong></td><td><strong>3.93±1.08</strong></td><td><strong>4.73±0.61</strong></td><td><strong>4.63±0.77</strong></td></tr></tbody></table>
 <p>这张表支持其在该小规模协议下优于三条早期基线，但主文未披露参与者数、判断总数与显著性，不能外推为通用性能幅度。更可靠的结论是：hard blending 从机制上解决了 soft background loss 的冲突。</p>
-<h2 id="消融与成本">消融与成本</h2>
+</div></details><details class="reading-section"><summary><h2 id="消融与成本">消融与成本</h2></summary><div class="reading-body">
 <ul>
 <li>$\lambda$ 消融显示 soft background preservation 不能同时得到强编辑和干净背景。</li>
 <li>相同 seed 下，加入 extending augmentations 的结果更自然；但论文没有 augmentation 数量或 CLIP 变体的定量曲线。</li>
 <li><strong>新增训练为 0</strong>，但单候选约 <strong>30 秒/张</strong>；每步需 U-Net 前向以及多视图 CLIP 前向/反向，且通常生成多个候选再排名，总延迟随候选数增加。</li>
 </ul>
-<h2 id="编辑保持边界">编辑保持边界</h2>
+</div></details><details class="reading-section"><summary><h2 id="编辑保持边界">编辑保持边界</h2></summary><div class="reading-body">
 <ul>
 <li>已展示对象添加/替换/删除、背景替换、scribble 引导和图像外推。</li>
 <li>严格保持只覆盖 mask 外；mask 内主体身份、几何、纹理和边界连续性没有保证。</li>
@@ -165,19 +164,20 @@
 <li>局部 CLIP ranking 会偏好残缺对象或文字捷径，并可能生成不自然阴影。</li>
 <li>证据只覆盖 256×256 像素 U-Net DDPM，不能直接外推到 Stable Diffusion、DiT、高分辨率或多轮编辑。</li>
 </ul>
-<h2 id="相关页面">相关页面</h2>
+</div></details><details class="reading-section"><summary><h2 id="相关页面">相关页面</h2></summary><div class="reading-body">
 <ul>
 <li><a class="wikilink" href="../../en/topics/image-editing.html">图像编辑</a></li>
 <li><a class="wikilink" href="../../en/topics/diffusion-models.html">扩散模型</a></li>
 <li><a class="wikilink" href="../../en/sources/2026-04-16-edict-exact-diffusion-inversion.html">EDICT</a>：无 mask 的精确 sampler inversion，保持保证与成本结构不同。</li>
 <li><a class="wikilink" href="../../en/sources/2026-04-14-imagic.html">Imagic</a>：无 mask、每图优化与微调，能做更大非刚性改变但没有像素级保持保证。</li>
 </ul>
-<h2 id="证据评估">证据评估</h2>
-<p><strong>B+</strong>：方法边界清楚、背景保持有结构保证、比较和消融支持核心设计；主要缺口是评测规模、自动指标、推理成本明细与跨 backbone 验证。</p></section>
+</div></details><details class="reading-section"><summary><h2 id="证据评估">证据评估</h2></summary><div class="reading-body">
+<p><strong>B+</strong>：方法边界清楚、背景保持有结构保证、比较和消融支持核心设计；主要缺口是评测规模、自动指标、推理成本明细与跨 backbone 验证。</p></div></details></section>
       </div>
       
-      <section class="related-box" id="related"><h2>Related pages</h2><div class="related-grid"><div class="related-group related-topics"><h3>Related topics<span class="related-count">2</span></h3><ul><li><a class="wikilink" href="../../en/topics/image-editing.html">Image Editing</a></li><li><a class="wikilink" href="../../en/topics/diffusion-models.html">Diffusion Models</a></li></ul></div></div></section>
-      <section class="backlinks-box" id="referenced-by"><h2>Referenced by<span class="related-count">5</span></h2><ul><li><a href="../../en/index.html">Index</a><span>Entry</span></li><li><a href="../../en/sources/2026-04-14-imagic.html">Imagic：以文本嵌入优化、模型微调和插值完成真实图像编辑</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-14-paint-by-example.html">Paint by Example：以单张参考图控制局部语义编辑</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-16-diffusionclip.html">DiffusionCLIP：CLIP 引导的 diffusion U-Net 文本图像操控</a><span>Source note</span></li><li><a href="../../en/topics/image-editing.html">Image Editing</a><span>Topic</span></li></ul></section>
+      <details class="reading-extra"><summary>Related pages and sources</summary><section class="related-box" id="related"><h2>Related pages</h2><div class="related-grid"><div class="related-group related-topics"><h3>Related topics<span class="related-count">2</span></h3><ul><li><a class="wikilink" href="../../en/topics/image-editing.html">Image Editing</a></li><li><a class="wikilink" href="../../en/topics/diffusion-models.html">Diffusion Models</a></li></ul></div></div></section></details>
+      <details class="reading-extra"><summary>Citing pages</summary><section class="backlinks-box" id="referenced-by"><h2>Referenced by<span class="related-count">5</span></h2><ul><li><a href="../../en/index.html">Index</a><span>Entry</span></li><li><a href="../../en/sources/2026-04-14-imagic.html">Imagic：以文本嵌入优化、模型微调和插值完成真实图像编辑</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-14-paint-by-example.html">Paint by Example：以单张参考图控制局部语义编辑</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-16-diffusionclip.html">DiffusionCLIP：CLIP 引导的 diffusion U-Net 文本图像操控</a><span>Source note</span></li><li><a href="../../en/topics/image-editing.html">Image Editing</a><span>Topic</span></li></ul></section></details>
+      <details class="reading-extra"><summary>Tags</summary><div class="tag-row"><a class="tag" href="../../en/tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../../en/tags.html#image-editing">#image-editing</a><a class="tag" href="../../en/tags.html#diffusion">#diffusion</a><a class="tag" href="../../en/tags.html#conditioning">#conditioning</a><a class="tag" href="../../en/tags.html#primary-source">#primary-source</a></div></details>
       <details class="metadata-box" id="metadata"><summary><span class="summary-label"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>Metadata</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><pre>{
   &quot;id&quot;: &quot;2026-04-16-blended-diffusion&quot;,
   &quot;type&quot;: &quot;source&quot;,

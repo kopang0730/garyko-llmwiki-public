@@ -80,7 +80,7 @@ function initSearch(){
   form.addEventListener('keydown',event=>{
     const items=results();
     const index=items.indexOf(document.activeElement);
-    if(event.key==='Escape'){ dismissed=true; close(); input.focus(); return; }
+    if(event.key==='Escape'&&box.classList.contains('is-open')){ event.stopPropagation(); dismissed=true; close(); input.focus(); return; }
     if(event.key==='ArrowDown'&&items.length){ event.preventDefault(); items[Math.min(index+1,items.length-1)].focus(); }
     if(event.key==='ArrowUp'&&index>=0){ event.preventDefault(); (index===0 ? input : items[index-1]).focus(); }
   });
@@ -180,16 +180,116 @@ function initImageFallbacks(){
   });
 }
 
-// Anchors that point at a closed <details> (metadata box, map node list) should open it on arrival.
-function initDetailsAnchors(){
-  const reveal=()=>{
-    const target=location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-    if(!(target instanceof HTMLDetailsElement)) return;
-    target.open=true;
-    target.scrollIntoView({block:'start'});
-    target.querySelector('summary')?.focus({preventScroll:true});
+// Work with the original HTML even when the search index is offline.
+function initCatalog(){
+  const root=document.querySelector('.catalog-library');
+  if(!root) return;
+  const input=root.querySelector('[data-catalog-search]');
+  const clear=root.querySelector('[data-catalog-clear]');
+  const more=root.querySelector('[data-catalog-more]');
+  const status=root.querySelector('[data-catalog-status]');
+  const buttons=[...root.querySelectorAll('[data-catalog-kind]')];
+  const rows=[...root.querySelectorAll('.catalog-rows > li')].map(row=>({
+    row, text:(row.textContent+' '+row.dataset.keywords).toLowerCase(), kind:row.dataset.kind
+  }));
+  const params=new URLSearchParams(location.search);
+  const zh=document.body.dataset.lang==='zh';
+  const step=12;
+  let kind=buttons.some(b=>b.dataset.catalogKind===params.get('kind')) ? params.get('kind') : 'all';
+  let limit=Math.max(step,Math.min(rows.length,Number.parseInt(params.get('limit'),10)||step));
+  input.value=params.get('q')||'';
+  const update=(save=true)=>{
+    const words=input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let count=0;
+    for(const item of rows){
+      const hit=(kind==='all'||item.kind===kind)&&words.every(word=>item.text.includes(word));
+      if(hit) count++;
+      item.row.hidden=!hit||count>limit;
+    }
+    for(const button of buttons) button.setAttribute('aria-pressed',String(button.dataset.catalogKind===kind));
+    status.textContent=count ? (zh?'已显示 '+Math.min(count,limit)+' / '+count+' 条':'Showing '+Math.min(count,limit)+' of '+count)
+      : (zh?'没有匹配项，试试其他关键词或分类。':'No matches. Try another term or category.');
+    more.hidden=count<=limit;
+    clear.hidden=!words.length&&kind==='all';
+    if(save){
+      const url=new URL(location.href);
+      for(const [k,v] of [['kind',kind==='all'?'':kind],['q',input.value.trim()],['limit',limit===step?'':String(limit)]]){
+        if(v) url.searchParams.set(k,v); else url.searchParams.delete(k);
+      }
+      url.hash='';
+      try{ history.replaceState(history.state,'',url); }catch(_){}
+    }
   };
-  window.addEventListener('hashchange',reveal);
+  input.addEventListener('input',()=>{ limit=step; update(); });
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    kind=button.dataset.catalogKind; limit=step; update();
+  }));
+  clear.addEventListener('click',()=>{ kind='all'; input.value=''; limit=step; update(); input.focus(); });
+  more.addEventListener('click',()=>{
+    const previous=limit;
+    limit+=step; update();
+    root.querySelectorAll('.catalog-rows > li:not([hidden]) a')[previous]?.focus();
+  });
+  update(false);
+  document.querySelector('.catalog-archive').open=false;
+  root.hidden=false;
+}
+
+function initReader(){
+  const mobile=matchMedia('(max-width: 860px)');
+  const settings=document.querySelector('.reader-settings');
+  const apply=()=>{
+    if(!settings) return;
+    if(mobile.matches) document.querySelector('.sidebar-panel').append(settings);
+    else document.querySelector('.page-tabs').prepend(settings);
+  };
+  apply();
+  mobile.addEventListener('change',apply);
+  const button=document.querySelector('[data-reading-toggle]');
+  if(!button) return;
+  const sections=[...document.querySelectorAll('.reading-section')];
+  const all=()=>sections.every(section=>section.open);
+  const sync=()=>{
+    button.textContent=all()?button.dataset.close:button.dataset.open;
+    button.setAttribute('aria-expanded',String(all()));
+  };
+  button.addEventListener('click',()=>{
+    const expand=!all();
+    sections.forEach(section=>{section.open=expand;});
+    sync();
+  });
+  sections.forEach(section=>section.addEventListener('toggle',sync));
+  button.hidden=false;
+  sync();
+}
+
+function initDetailsAnchors(){
+  // A hash can target a section, a nested heading, or a whole disclosure.
+  const reveal=(hash=location.hash)=>{
+    if(!hash) return;
+    let id;
+    try{ id=decodeURIComponent(hash.slice(1)); }catch(_){ return; }
+    const target=document.getElementById(id);
+    if(!target) return;
+    const parents=[];
+    for(let el=target;el;el=el.parentElement){
+      if(el instanceof HTMLDetailsElement) parents.push(el);
+    }
+    if(!parents.length) return;
+    parents.reverse().forEach(parent=>{parent.open=true;});
+    const focus=target instanceof HTMLDetailsElement ? target.querySelector('summary') : target.closest('summary')||target;
+    if(!focus) return;
+    if(!focus.matches('summary,a,button,input')) focus.tabIndex=-1;
+    focus.focus({preventScroll:true});
+    requestAnimationFrame(()=>focus.scrollIntoView({block:'start',behavior:'instant'}));
+  };
+  document.addEventListener('click',event=>{
+    const a=event.target.closest('a[href^="#"]');
+    if(!a||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    if(a.closest('.toc')&&matchMedia('(max-width: 1180px)').matches) a.closest('.toc').open=false;
+    reveal(a.hash);
+  });
+  window.addEventListener('hashchange',()=>reveal());
   reveal();
 }
 
@@ -284,12 +384,12 @@ function initKnowledgeGraph(){
     groups:{concept:'Foundation',research:'Research topic',roadmap:'Application roadmap',entity:'Method entity',claim:'Evidence claim',question:'Open question'},
     evidence:'Evidence links',relations:'Direct relations',updated:'Updated',
     open:{concept:'Read the foundation',research:'Explore this research topic',roadmap:'Open the application roadmap',entity:'Inspect the method entity',claim:'Review the evidence claim',question:'Explore the open question'},
-    openHint:'Continue into the wiki',neighbors:'Connected knowledge',neighborHint:'Select a card to move through the map',relationSuffix:'direct relations',empty:'No visible nodes',visible:'visible nodes',edges:'relations'
+    neighbors:'Connections',relationSuffix:'direct relations',empty:'No visible nodes',visible:'visible nodes',edges:'relations'
   } : {
     groups:{concept:'基础概念',research:'研究专题',roadmap:'应用路线',entity:'方法实体',claim:'证据判断',question:'开放问题'},
     evidence:'证据入口',relations:'直接关系',updated:'更新于',
     open:{concept:'阅读基础概念',research:'查看研究专题',roadmap:'打开应用路线',entity:'查看方法实体',claim:'核对证据判断',question:'查看开放问题'},
-    openHint:'继续深入 Wiki',neighbors:'相连的知识',neighborHint:'点击卡片，在地图中继续探索',relationSuffix:'个直接关系',empty:'没有符合条件的节点',visible:'个可见节点',edges:'条关系'
+    neighbors:'关联节点',relationSuffix:'个直接关系',empty:'没有符合条件的节点',visible:'个可见节点',edges:'条关系'
   };
   const viewport=svg.querySelector('.knowledge-graph-viewport');
   const detail=document.getElementById('graph-detail');
@@ -381,14 +481,6 @@ function initKnowledgeGraph(){
     Object.entries(attributes).forEach(([key,value])=>element.setAttribute(key,String(value)));
     return element;
   };
-  const clusterLayer=svgNode('g',{class:'graph-cluster-layer','aria-hidden':'true'});
-  Object.entries(centers).forEach(([group,[x,y]])=>{
-    const label=svgNode('text',{x,y:y-116,class:`graph-cluster-label graph-cluster-label--${group}`});
-    label.textContent=copy.groups[group];
-    clusterLayer.appendChild(label);
-  });
-  viewport.appendChild(clusterLayer);
-
   const edgeLayer=svgNode('g',{class:'graph-edge-layer','aria-hidden':'true'});
   const edgeElements=[];
   data.edges.forEach(edge=>{
@@ -416,8 +508,8 @@ function initKnowledgeGraph(){
     });
     const circle=svgNode('circle',{r:radius});
     const label=svgNode('text',{y:-(radius+7),class:`graph-node-label${['concept','research','roadmap'].includes(node.group)?' graph-node-label--persistent':''}`});
-    const compact=node.title.length>15 ? `${node.title.slice(0,14)}…` : node.title;
-    label.textContent=compact;
+    const compact=node.label || (node.title.length>15 ? `${node.title.slice(0,14)}…` : node.title);
+    label.textContent=compact.length>16 ? compact.slice(0,15)+'…' : compact;
     const title=svgNode('title'); title.textContent=node.title;
     group.append(circle,label,title);
     nodeLayer.appendChild(group);
@@ -430,6 +522,32 @@ function initKnowledgeGraph(){
   let query='';
   const visibleNodes=new Set(data.nodes.map(node=>node.id));
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Reserve the node discs first, then fit labels above or below by measured width.
+  // Text remains available on focus/hover and in the complete, keyboard-friendly list.
+  const placeLabels=()=>{
+    const visible=data.nodes.filter(n=>visibleNodes.has(n.id));
+    const occupied=visible.map(n=>{
+      const {x,y}=positions.get(n.id), r=nodeElements.get(n.id).querySelector('circle').r.baseVal.value+3;
+      return [x-r,y-r,x+r,y+r];
+    });
+    const candidates=visible.sort((a,b)=>b.connection_count-a.connection_count||b.evidence_count-a.evidence_count);
+    for(const node of candidates){
+      const el=nodeElements.get(node.id), label=el.querySelector('text');
+      const {x,y}=positions.get(node.id), r=el.querySelector('circle').r.baseVal.value;
+      label.classList.remove('graph-node-label--persistent');
+      if(activeFilter==='all'&&!query&&node.kind!=='topic') continue;
+      const half=label.getComputedTextLength()/2+4;
+      for(const offset of [-(r+9), r+18]){
+        const box=[x-half,y+offset-13,x+half,y+offset+4];
+        if(occupied.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1])) continue;
+        label.setAttribute('y',offset);
+        label.classList.add('graph-node-label--persistent');
+        occupied.push(box);
+        break;
+      }
+    }
+  };
+
   const replayGraphDetailMotion=()=>{
     if(!detail) return;
     detail.classList.remove('is-refreshing');
@@ -451,6 +569,7 @@ function initKnowledgeGraph(){
     const neighbors=[...(adjacency.get(node.id)||[])].map(id=>nodeById.get(id)).filter(Boolean)
       .sort((a,b)=>b.connection_count-a.connection_count||a.title.localeCompare(b.title));
     detail.replaceChildren();
+    detail.scrollTop=0;
     detail.classList.remove('graph-detail-empty');
     detail.classList.add('graph-detail-selected');
     const header=document.createElement('div'); header.className='graph-detail-header';
@@ -459,8 +578,14 @@ function initKnowledgeGraph(){
     const kickerText=document.createElement('span'); kickerText.textContent=copy.groups[node.group];
     kicker.append(kickerDot,kickerText);
     const heading=document.createElement('h2'); heading.textContent=node.title;
-    header.append(kicker,heading);
-    if(node.title_en&&node.title_en!==node.title){
+    const back=document.createElement('button');
+    back.className='graph-return'; back.type='button'; back.textContent=lang==='zh'?'返回地图':'Back to map';
+    back.addEventListener('click',()=>{
+      clearSelection();
+      if(mobileGraph.matches) svg.scrollIntoView({block:'center'});
+    });
+    header.append(kicker,back,heading);
+    if(node.title_en&&!node.title.toLowerCase().includes(node.title_en.toLowerCase())){
       const translation=document.createElement('p'); translation.className='graph-detail-translation'; translation.lang='en'; translation.textContent=node.title_en;
       header.appendChild(translation);
     }
@@ -479,9 +604,8 @@ function initKnowledgeGraph(){
       const neighborHeading=document.createElement('div'); neighborHeading.className='graph-detail-section-heading';
       const neighborHeadingCopy=document.createElement('div');
       const neighborLabel=document.createElement('p'); neighborLabel.className='graph-detail-label'; neighborLabel.textContent=copy.neighbors;
-      const neighborHint=document.createElement('h3'); neighborHint.textContent=copy.neighborHint;
       const neighborCount=document.createElement('span'); neighborCount.className='graph-neighbor-count'; neighborCount.textContent=String(neighbors.length);
-      neighborHeadingCopy.append(neighborLabel,neighborHint); neighborHeading.append(neighborHeadingCopy,neighborCount);
+      neighborHeadingCopy.append(neighborLabel); neighborHeading.append(neighborHeadingCopy,neighborCount);
       const list=document.createElement('ul'); list.className='graph-neighbor-list';
       neighbors.forEach(neighbor=>{
         const li=document.createElement('li'), button=document.createElement('button');
@@ -499,10 +623,9 @@ function initKnowledgeGraph(){
     const open=document.createElement('a'); open.className='graph-open-page'; open.href=node.href;
     open.setAttribute('aria-label',`${copy.open[node.group]}：${node.title}`);
     const openCopy=document.createElement('span'); openCopy.className='graph-open-page-copy';
-    const openHint=document.createElement('small'); openHint.textContent=copy.openHint;
     const openLabel=document.createElement('strong'); openLabel.textContent=copy.open[node.group];
     const openArrow=document.createElement('span'); openArrow.className='graph-open-page-arrow'; openArrow.textContent='→'; openArrow.setAttribute('aria-hidden','true');
-    openCopy.append(openHint,openLabel); open.append(openCopy,openArrow); detail.appendChild(open);
+    openCopy.append(openLabel); open.append(openCopy,openArrow); header.after(open);
     replayGraphDetailMotion();
   };
 
@@ -530,6 +653,8 @@ function initKnowledgeGraph(){
     highlight(id);
     setRovingNode(id);
     renderDetail(nodeById.get(id));
+    revealNode(id);
+    if(mobileGraph.matches) detail.scrollIntoView({block:'start'});
   };
   const clearSelection=()=>{
     const previous=selectedId;
@@ -600,12 +725,12 @@ function initKnowledgeGraph(){
       if(visible) visibleEdgeCount++;
     });
     listItems.forEach(item=>{
-      const text=item.textContent.toLowerCase();
-      item.hidden=!((activeFilter==='all'||item.dataset.graphListGroup===activeFilter)&&(!query||text.includes(query)));
+      item.hidden=!visibleNodes.has(item.dataset.listId);
     });
     if(selectedId&&!visibleNodes.has(selectedId)){ selectedId=''; highlight(''); renderEmptyDetail(); }
     const rovingId=[...nodeElements].find(([,element])=>element.getAttribute('tabindex')==='0')?.[0];
     if(!rovingId||!visibleNodes.has(rovingId)) setRovingNode(selectedId||orderedVisibleIds()[0]||'');
+    placeLabels();
     if(status){
       status.textContent=visibleNodes.size ? `${visibleNodes.size} ${copy.visible} · ${visibleEdgeCount} ${copy.edges}` : copy.empty;
     }
@@ -618,11 +743,17 @@ function initKnowledgeGraph(){
       item.setAttribute('aria-pressed',String(active));
     });
     applyFilter();
+    if(activeFilter==='all') applyDefaultView();
+    else if(visibleNodes.size) revealNode(orderedVisibleIds()[0]);
   }));
-  search?.addEventListener('input',()=>{ query=search.value.trim().toLowerCase(); applyFilter(); });
+  search?.addEventListener('input',()=>{
+    query=search.value.trim().toLowerCase(); applyFilter();
+    if(query&&visibleNodes.size) revealNode(orderedVisibleIds()[0]);
+    else if(!query) applyDefaultView();
+  });
 
   const desktopDefaultView={x:-130,y:-85,scale:1.2};
-  const mobileDefaultView={x:-26,y:-17,scale:1.05};
+  const mobileDefaultView={x:-114,y:-66,scale:1.22};
   const mobileGraph=window.matchMedia('(max-width: 860px)');
   const view={x:0,y:0,scale:1};
   const MIN_SCALE=.62, MAX_SCALE=3.2;
@@ -799,8 +930,12 @@ initThemeSwitch();
 initSearch();
 initDesktopSidebar();
 initMobileNav();
-initDetailsAnchors();
 initImageFallbacks();
 initResponsiveToc();
+const paperInfo=document.querySelector('.paper-info');
+if(paperInfo && matchMedia('(max-width: 1180px)').matches) paperInfo.open=false;
+initCatalog();
+initReader();
+initDetailsAnchors();
 initMotion();
 initKnowledgeGraph();

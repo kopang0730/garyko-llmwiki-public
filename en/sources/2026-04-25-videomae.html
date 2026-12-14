@@ -27,30 +27,30 @@
   <meta name="twitter:image" content="https://wiki.garyko.com/assets/og-card.png">
   <title>VideoMAE：数据高效的视频掩码自编码预训练 · llmwiki</title>
   <script>try{var r=document.documentElement,t=localStorage.getItem('llmwiki.theme');if(t==='light'||t==='dark')r.dataset.theme=t;if(localStorage.getItem('llmwiki.sidebarCollapsed')==='true')r.classList.add('sidebar-collapsed')}catch(e){}</script>
-  <link rel="stylesheet" href="../../assets/wiki.css?v=20260927-theme-switch-v17">
-  <script defer src="../../assets/wiki.js?v=20260927-theme-switch-v17"></script>
+  <link rel="stylesheet" href="../../assets/wiki.css?v=20261214-reader-v18">
+  <script defer src="../../assets/wiki.js?v=20261214-reader-v18"></script>
   <noscript><style>.wiki-sidebar{position:static;transform:none;visibility:visible;width:auto;height:auto}.menu-toggle{display:none}</style></noscript>
 </head>
-<body class="kind-source" data-page="{&quot;slug&quot;: &quot;sources/2026-04-25-videomae&quot;, &quot;title&quot;: &quot;VideoMAE：数据高效的视频掩码自编码预训练&quot;, &quot;title_en&quot;: &quot;VideoMAE：数据高效的视频掩码自编码预训练&quot;, &quot;kind&quot;: &quot;source&quot;, &quot;tags&quot;: [&quot;near-cvpr-2025&quot;, &quot;video-understanding&quot;, &quot;representation-learning&quot;, &quot;primary-source&quot;], &quot;lang&quot;: &quot;en&quot;}" data-lang="en" data-asset-version="20260927-theme-switch-v17">
+<body class="kind-source" data-page="{&quot;slug&quot;: &quot;sources/2026-04-25-videomae&quot;, &quot;title&quot;: &quot;VideoMAE：数据高效的视频掩码自编码预训练&quot;, &quot;title_en&quot;: &quot;VideoMAE：数据高效的视频掩码自编码预训练&quot;, &quot;kind&quot;: &quot;source&quot;, &quot;tags&quot;: [&quot;near-cvpr-2025&quot;, &quot;video-understanding&quot;, &quot;representation-learning&quot;, &quot;primary-source&quot;], &quot;lang&quot;: &quot;en&quot;}" data-lang="en" data-asset-version="20261214-reader-v18">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="mobile-topbar">
-    <a class="brand" href="../../en/index.html"><span class="brand-mark">L</span><span><strong>LLMWIKI</strong></span></a>
+    <a class="brand" href="../../en/index.html"><span class="brand-mark"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg></span><span><strong>LLMWiki</strong></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar" aria-label="Menu" title="Menu" data-menu-label="Menu" data-close-label="Close menu"><svg class="ui-icon menu-icon menu-icon--open" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="ui-icon menu-icon menu-icon--close" data-icon="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="menu-toggle-label">Menu</span></button>
   </header>
   <aside class="wiki-sidebar" id="wiki-sidebar">
     <button class="sidebar-collapse-toggle" type="button" aria-expanded="true" aria-controls="sidebar-panel" aria-label="Collapse sidebar" title="Collapse sidebar" data-collapse-label="Collapse sidebar" data-expand-label="Expand sidebar"><svg class="ui-icon sidebar-icon sidebar-icon--collapse" data-icon="panel-left-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg><svg class="ui-icon sidebar-icon sidebar-icon--expand" data-icon="panel-left-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg></button>
-    <a class="brand" href="../../en/index.html"><span class="brand-mark">L</span><span><strong>LLMWIKI</strong><em>Research Encyclopedia</em></span></a>
+    <a class="brand" href="../../en/index.html"><span class="brand-mark"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg></span><span><strong>LLMWiki</strong><em>Research Encyclopedia</em></span></a>
     <div class="sidebar-panel" id="sidebar-panel">
       <form class="search-box" role="search"><label class="visually-hidden" for="site-search">Search llmwiki</label><svg class="ui-icon search-icon" data-icon="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="site-search" type="search" placeholder="Search llmwiki" autocomplete="off"><div id="search-results" class="search-results"></div><p id="search-status" class="visually-hidden" role="status" aria-live="polite"></p></form>
       <nav class="sidebar-nav">
-<h2>Entry</h2><ul>
-<li><a href="../../en/catalog.html">Full paper catalog</a></li>
-<li><a href="../../en/index.html">Research map</a></li>
-<li><a href="../../en/llm-wiki.html">LLM Wiki Pattern</a></li>
-<li><a href="../../en/main.html">Reading portal</a></li>
-<li><a href="../../en/tags.html">Tags</a></li>
+<ul class="nav-shortcuts">
+<li><a href="../../en/index.html"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg>Research map</a></li>
+<li><a href="../../en/main.html"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg>Reading portal</a></li>
+<li><a href="../../en/catalog.html"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg>Full paper catalog</a></li>
+<li><a href="../../en/tags.html"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Tags</a></li>
+<li><a href="../../en/llm-wiki.html"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg>About LLM Wiki</a></li>
 </ul>
-<h2>Foundations</h2><ul>
+<details class="nav-group"><summary data-count="8"><h2>Foundations</h2></summary><ul>
 <li><a href="../../en/topics/computer-vision-overview.html">Computer Vision Overview</a></li>
 <li><a href="../../en/topics/datasets-metrics-and-benchmark-reliability.html">Datasets &amp; Evaluation</a></li>
 <li><a href="../../en/topics/diffusion-models.html">Diffusion Models</a></li>
@@ -59,8 +59,8 @@
 <li><a href="../../en/topics/vision-language-foundations.html">Vision-Language Foundations</a></li>
 <li><a href="../../en/topics/vision-task-foundations.html">Core Vision Tasks</a></li>
 <li><a href="../../en/topics/visual-generation-foundations.html">Visual Generation Foundations</a></li>
-</ul>
-<h2>Research topics</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="12"><h2>Research topics</h2></summary><ul>
 <li><a href="../../en/topics/3d-gaussian-splatting.html">3D Gaussian Splatting</a></li>
 <li><a href="../../en/topics/diffusion-efficiency-engineering.html">Diffusion Efficiency</a></li>
 <li><a href="../../en/topics/gaussian-image-representation.html">Gaussian Image Representations</a></li>
@@ -73,11 +73,11 @@
 <li><a href="../../en/topics/video-generation.html">Video Generation</a></li>
 <li><a href="../../en/topics/video-understanding.html">Video Understanding</a></li>
 <li><a href="../../en/topics/vision-language.html">Vision-Language</a></li>
-</ul>
-<h2>Roadmaps</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="1"><h2>Roadmaps</h2></summary><ul>
 <li><a href="../../en/topics/sports-ai-roadmap.html">Sports AI</a></li>
-</ul>
-<h2>Entities</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="9"><h2>Entities</h2></summary><ul>
 <li><a href="../../en/entities/clip.html">CLIP 系列模型（CLIP Family）</a></li>
 <li><a href="../../en/entities/clip-retrieval-benchmarks.html">图文检索与组合性评测集（Image-Text Retrieval Benchmarks）</a></li>
 <li><a href="../../en/entities/colpali.html">ColPali 与视觉文档检索（ColPali）</a></li>
@@ -87,8 +87,8 @@
 <li><a href="../../en/entities/sportsmot.html">SportsMOT</a></li>
 <li><a href="../../en/entities/unified-image-generation-editing.html">图像生成与编辑统一建模</a></li>
 <li><a href="../../en/entities/video-editing-understanding.html">视频编辑理解</a></li>
-</ul>
-<h2>Claims</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="8"><h2>Claims</h2></summary><ul>
 <li><a href="../../en/claims/claim-current-models-still-struggle-to-understand-video-editing.html">General Vid-LLMs Still Struggle With Editing-Element Recognition, Reasoning, and Functional Judgment</a></li>
 <li><a href="../../en/claims/claim-dit-is-becoming-the-default-scalable-generation-backbone.html">DiT and Transformer-Style Denoisers Are Now Major Scalable Generative Backbones</a></li>
 <li><a href="../../en/claims/claim-image-text-retrieval-baseline-and-specialization.html">双塔负责可扩展召回，细粒度模块负责精排与关系匹配</a></li>
@@ -97,8 +97,8 @@
 <li><a href="../../en/claims/claim-image-text-retrieval-data-quality.html">图文检索的主要瓶颈仍包括数据质量、分布与概念覆盖</a></li>
 <li><a href="../../en/claims/claim-image-text-retrieval-unified-embedding.html">统一多模态向量需要同时验证任务意图、跨域泛化与检索成本</a></li>
 <li><a href="../../en/claims/claim-unified-models-may-outcompete-specialized-image-pipelines.html">Unified Image Models Show Multi-Task and Workflow Benefits; Overall Performance Leadership Remains Unverified</a></li>
-</ul>
-<h2>Questions</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="12"><h2>Questions</h2></summary><ul>
 <li><a href="../../en/questions/question-badminton-stroke-correction-demo.html">羽毛球挥拍动作纠正 demo 应如何定义</a></li>
 <li><a href="../../en/questions/question-data-vs-architecture-in-image-editing.html">图像编辑的进步主要来自数据扩展还是架构升级</a></li>
 <li><a href="../../en/questions/question-dino-features-for-3dgs-semantics.html">DINO 密集特征如何迁移到三维高斯语义分割？</a></li>
@@ -111,76 +111,76 @@
 <li><a href="../../en/questions/question-image-text-retrieval-unified-embedding.html">统一多模态向量是否真的能跨任务、跨语言泛化？</a></li>
 <li><a href="../../en/questions/question-motion-defined-text-human-machine-gap.html">Motion-Defined Text Gap</a></li>
 <li><a href="../../en/questions/question-will-unified-image-models-sustain-their-advantage.html">统一图像模型与专用或模块化流水线如何分工</a></li>
-</ul>
+</ul></details>
 </nav>
     </div>
   </aside>
   <div class="nav-backdrop" data-nav-backdrop hidden></div>
   <main class="wiki-page" id="content" tabindex="-1">
-    <header class="page-tabs"><nav class="language-switch" aria-label="Language"><span class="language-switch-icon"><svg class="ui-icon" data-icon="languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><a class="" href="../../sources/2026-04-25-videomae.html">中文</a><a class="selected-lang" href="../../en/sources/2026-04-25-videomae.html">English</a></nav><div class="theme-switch" role="group" aria-label="Appearance" hidden><button type="button" data-theme-choice="system" aria-pressed="false" aria-label="Follow system" title="Follow system"><svg class="ui-icon" data-icon="monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></button><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="ui-icon" data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="ui-icon" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div><span class="selected" data-page-surface="article" aria-current="page"><svg class="ui-icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Article</span></span><a href="../../en/index.html" data-page-surface="graph"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg><span>Research map</span></a><a href="../../en/main.html" data-page-surface="portal"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Reading portal</span></a><a href="#metadata"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>Metadata</span></a></header>
+    <header class="page-tabs"><div class="reader-settings"><nav class="language-switch" aria-label="Language"><span class="language-switch-icon"><svg class="ui-icon" data-icon="languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><a class="" href="../../sources/2026-04-25-videomae.html">中文</a><a class="selected-lang" href="../../en/sources/2026-04-25-videomae.html">English</a></nav><div class="theme-switch" role="group" aria-label="Appearance" hidden><button type="button" data-theme-choice="system" aria-pressed="false" aria-label="Follow system" title="Follow system"><svg class="ui-icon" data-icon="monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></button><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="ui-icon" data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="ui-icon" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div></div><span class="selected" data-page-surface="article" aria-current="page"><svg class="ui-icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Article</span></span><a href="../../en/index.html" data-page-surface="graph"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg><span>Research map</span></a><a href="../../en/main.html" data-page-surface="portal"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Reading portal</span></a><a href="../../en/catalog.html" data-page-surface="catalog"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>Full paper catalog</span></a></header>
     <article class="article-shell">
       
       <header class="article-header" data-motion="reveal">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../en/index.html">Main page</a><span class="crumb-sep" aria-hidden="true">›</span><span>Source note</span><span class="crumb-sep" aria-hidden="true">›</span><strong>VideoMAE：数据高效的视频掩码自编码预训练</strong></nav>
-        <p class="eyebrow">Source note · Updated 2026-07-12</p>
+        <div class="reading-meta"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../en/index.html">Main page</a><span class="crumb-sep" aria-hidden="true">›</span><span>Source note</span><span class="crumb-sep" aria-hidden="true">›</span><strong>VideoMAE：数据高效的视频掩码自编码预训练</strong></nav><span class="eyebrow">Updated 2026-07-12</span></div>
         <h1 lang="zh-CN"><span class="title-main">VideoMAE</span><span class="title-subtitle">数据高效的视频掩码自编码预训练</span></h1>
         
         <p class="article-actions"><a class="btn btn-primary" href="https://arxiv.org/abs/2203.12602" target="_blank" rel="noopener noreferrer">Read the paper<span aria-hidden="true"> ↗</span></a></p>
-        <div class="tag-row"><a class="tag" href="../../en/tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../../en/tags.html#video-understanding">#video-understanding</a><a class="tag" href="../../en/tags.html#representation-learning">#representation-learning</a><a class="tag" href="../../en/tags.html#primary-source">#primary-source</a></div>
+
       </header>
       <div class="article-layout has-rail">
-        <aside class="article-rail"><section class="evidence-card source-panel" data-motion="reveal"><dl class="source-fact-grid"><div class="source-fact"><dt>Venue / source</dt><dd>NeurIPS 2022 / arXiv</dd></div><div class="source-fact"><dt>Published</dt><dd>2022-10-18</dd></div><div class="source-fact"><dt>Ingested</dt><dd>2026-04-25</dd></div><div class="source-fact"><dt>Source type</dt><dd>paper</dd></div></dl><div class="source-audit"><strong>Review depth</strong><div><span class="source-audit-badge">Source metadata reviewed</span><span class="source-audit-badge">Full text searchable</span><span class="source-audit-badge">Full-paper analysis</span></div></div><div class="source-link-row"><a class="source-link source-link-paper" href="https://arxiv.org/abs/2203.12602" title="https://arxiv.org/abs/2203.12602" target="_blank" rel="noopener noreferrer"><span>Paper page</span><strong>arxiv.org · 2203.12602</strong></a><a class="source-link source-link-pdf" href="https://arxiv.org/pdf/2203.12602.pdf" title="https://arxiv.org/pdf/2203.12602.pdf" target="_blank" rel="noopener noreferrer"><span>PDF</span><strong>arxiv.org · 2203.12602.pdf</strong></a><a class="source-link source-link-code" href="https://github.com/MCG-NJU/VideoMAE" title="https://github.com/MCG-NJU/VideoMAE" target="_blank" rel="noopener noreferrer"><span>Code repository</span><strong>github.com · VideoMAE</strong></a></div></section><details class="toc" open><summary><span class="summary-label"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>Contents</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#一句话结论">一句话结论</a></li><li><a href="#论文定位">论文定位</a></li><li><a href="#问题定义">问题定义</a></li><li><a href="#方法概述">方法概述</a></li><li><a href="#数据-协议与结果">数据、协议与结果</a></li><li><a href="#关键消融与计算代价">关键消融与计算代价</a></li><li><a href="#局限与迁移边界">局限与迁移边界</a></li><li><a href="#对当前-wiki-判断的影响">对当前 Wiki 判断的影响</a></li><li><a href="#相关页面">相关页面</a></li></ol></details></aside>
-        <section class="article-content" lang="zh-CN"><p class="translation-notice" role="note">English translation pending — this page shows the Chinese original.</p><h2 id="一句话结论">一句话结论</h2>
+        <aside class="article-rail"><section class="evidence-card source-panel" data-motion="reveal"><div class="source-audit"><strong>Review depth</strong><div><span class="source-audit-badge">Source metadata reviewed</span><span class="source-audit-badge">Full text searchable</span><span class="source-audit-badge">Full-paper analysis</span></div></div><details class="paper-info" open><summary>Paper details and links</summary><dl class="source-fact-grid"><div class="source-fact"><dt>Venue / source</dt><dd>NeurIPS 2022 / arXiv</dd></div><div class="source-fact"><dt>Published</dt><dd>2022-10-18</dd></div><div class="source-fact"><dt>Ingested</dt><dd>2026-04-25</dd></div><div class="source-fact"><dt>Source type</dt><dd>paper</dd></div></dl><div class="source-link-row"><a class="source-link source-link-paper" href="https://arxiv.org/abs/2203.12602" title="https://arxiv.org/abs/2203.12602" target="_blank" rel="noopener noreferrer"><span>Paper page</span><strong>arxiv.org · 2203.12602</strong></a><a class="source-link source-link-pdf" href="https://arxiv.org/pdf/2203.12602.pdf" title="https://arxiv.org/pdf/2203.12602.pdf" target="_blank" rel="noopener noreferrer"><span>PDF</span><strong>arxiv.org · 2203.12602.pdf</strong></a><a class="source-link source-link-code" href="https://github.com/MCG-NJU/VideoMAE" title="https://github.com/MCG-NJU/VideoMAE" target="_blank" rel="noopener noreferrer"><span>Code repository</span><strong>github.com · VideoMAE</strong></a></div></details></section><details class="toc" open><summary><span class="summary-label"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>Contents</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#一句话结论">一句话结论</a></li><li><a href="#论文定位">论文定位</a></li><li><a href="#问题定义">问题定义</a></li><li><a href="#方法概述">方法概述</a></li><li><a href="#数据-协议与结果">数据、协议与结果</a></li><li><a href="#关键消融与计算代价">关键消融与计算代价</a></li><li><a href="#局限与迁移边界">局限与迁移边界</a></li><li><a href="#对当前-wiki-判断的影响">对当前 Wiki 判断的影响</a></li><li><a href="#相关页面">相关页面</a></li></ol></details></aside>
+        <section class="article-content" lang="zh-CN"><p class="translation-notice" role="note">English translation pending — this page shows the Chinese original.</p><section class="reading-lead"><h2 id="一句话结论">一句话结论</h2>
 <p>VideoMAE 以 90% 高比例 tube masking 和非对称 ViT encoder-decoder，让普通视频 Transformer 能只用目标视频训练集做自监督预训练；它非常适合“无标签体育视频多、专家标签少”的迁移场景，但训练预算、大模型推理和小运动目标遗漏仍是关键边界。</p>
-<h2 id="论文定位">论文定位</h2>
+</section><div class="reading-tools"><span>Sections · 08</span><button hidden type="button" data-reading-toggle data-open="Expand all" data-close="Collapse all">Expand all</button></div><details class="reading-section"><summary><h2 id="论文定位">论文定位</h2></summary><div class="reading-body">
 <p>这篇工作的核心不是发明新 attention block，而是把图像 MAE 改造成有效的视频自监督任务：用时空 cube、时间下采样、极高遮挡率和整段 tube mask 减少邻帧复制捷径。</p>
-<h2 id="问题定义">问题定义</h2>
+</div></details><details class="reading-section"><summary><h2 id="问题定义">问题定义</h2></summary><div class="reading-body">
 <p>视频 Transformer 常依赖 ImageNet 或大规模有标签数据。普通随机 mask 会因相邻帧重复而泄漏答案，使模型不必学习动作结构。VideoMAE 试图只用视频自身无标签数据构造困难但高效的预训练任务。</p>
-<h2 id="方法概述">方法概述</h2>
+</div></details><details class="reading-section"><summary><h2 id="方法概述">方法概述</h2></summary><div class="reading-body">
 <ul>
 <li>输入下采样视频，按 $2\times16\times16$ cube token 化。</li>
 <li>同一空间 mask 沿全部帧复用，默认遮挡 90%；仅 10% token 进入 plain ViT joint space-time encoder。</li>
 <li>浅 decoder 加回 mask tokens，重建被遮挡 cube 的归一化 RGB 像素；masked MSE 为目标。</li>
 <li>预训练后丢弃 decoder，encoder 用标签微调做分类或 AVA action detection。</li>
 </ul>
-<h2 id="数据-协议与结果">数据、协议与结果</h2>
+</div></details><details class="reading-section"><summary><h2 id="数据-协议与结果">数据、协议与结果</h2></summary><div class="reading-body">
 <ul>
 <li>数据效率（Table 2）：K400 <strong>80.0</strong>、SSv2 <strong>69.6</strong>、UCF101 <strong>91.3</strong>、HMDB51 <strong>62.6</strong>；相应 MoCo v3 为 74.2/54.2/81.7/39.2。自监督只用各训练集无标签视频，但下游结果仍需标签微调。</li>
 <li>K400→SSv2/UCF/HMDB 为 <strong>68.5/96.1/73.3</strong>，高于 MoCo v3 62.4/93.2/67.9；SSv2 域内预训练 69.6 又高于 K400 迁移 68.5，说明 domain match 重要。</li>
 <li>AVA：无标签 K400 预训练的 ViT-B 为 26.7 mAP；若再在 K400 用标签微调为 31.8。</li>
 <li>最终配置：SSv2 32-frame ViT-L <strong>75.4 top-1</strong>；K400 32-frame $320^2$ ViT-H <strong>87.4</strong>，但后者 633M 参数且为 7397 GFLOPs × 4 clips × 3 crops。</li>
 </ul>
-<h2 id="关键消融与计算代价">关键消融与计算代价</h2>
+</div></details><details class="reading-section"><summary><h2 id="关键消融与计算代价">关键消融与计算代价</h2></summary><div class="reading-body">
 <ul>
 <li>Tube 90% 在 SSv2/K400 为 69.6/80.0；random 90% 为 68.3/79.5；tube 75% 为 68.0/79.8（Table 1b）。</li>
 <li>4 层 decoder 为最佳折中：69.6/80.0、14.7GB；8 层内存升至 23.7GB 且性能略降（Table 1a）。</li>
 <li>64 张 V100 上，SSv2 VideoMAE 800 epochs 用 19.5 小时，MoCo v3 300 epochs 用 61.7 小时，约 3.2× wall-clock 加速（Table 3）。</li>
 <li>默认预训练 batch 1024、AdamW、64 GPUs；小数据集需 3200/4800 epochs。“数据高效”不等于低计算。</li>
 </ul>
-<h2 id="局限与迁移边界">局限与迁移边界</h2>
+</div></details><details class="reading-section"><summary><h2 id="局限与迁移边界">局限与迁移边界</h2></summary><div class="reading-body">
 <ul>
 <li>作者承认 RGB-only、预训练能耗/碳排放和监控滥用风险。</li>
 <li>附录显示 90% mask 可能把很小的运动区域全部遮掉；这对羽毛球、球拍头和手腕尤其危险。</li>
 <li>Headline 结果同时扩大模型、帧数、分辨率、训练 schedule 和测试 views，不能全部归因于 tube masking。</li>
 <li>对羽毛球 demo，最有价值的路线是域内无标签预训练 + 少量专家标签微调；需要球员高分辨率 crop、轨迹/姿态融合、阶段定位与质量回归。ViT-H 不适合手机在线部署。</li>
 </ul>
-<h2 id="对当前-wiki-判断的影响">对当前 Wiki 判断的影响</h2>
+</div></details><details class="reading-section"><summary><h2 id="对当前-wiki-判断的影响">对当前 Wiki 判断的影响</h2></summary><div class="reading-body">
 <ul>
 <li>对 <a class="wikilink" href="../../en/topics/video-understanding.html">视频理解</a> <strong>直接支持</strong>高比例 tube-masked autoencoding 的自监督有效性；对语义理解仅是下游间接证据。</li>
 <li>对 <a class="wikilink" href="../../en/topics/sports-ai-video-understanding.html">体育 AI 视频理解</a> 与 <a class="wikilink" href="../../en/topics/sports-ai-roadmap.html">体育 AI 路线图</a> 是少标签域内预训练的<strong>基础/迁移支持</strong>，并未直接在体育数据验证。</li>
 <li>对 topic 中“轨迹显式建模补强 VideoMAE 运动细节”的说法提供<strong>压力测试证据</strong>：附录确有小运动被 mask 的失败，但本文没有与轨迹引导方法直接比较，不能据此断言后者必然更优。</li>
 <li>不应把像素重建直接解释成动作因果理解或教练式纠错。</li>
 </ul>
-<h2 id="相关页面">相关页面</h2>
+</div></details><details class="reading-section"><summary><h2 id="相关页面">相关页面</h2></summary><div class="reading-body">
 <ul>
 <li><a class="wikilink" href="../../en/sources/2026-04-25-timesformer.html">TimeSformer</a></li>
 <li><a class="wikilink" href="../../en/sources/2026-04-25-st-gcn.html">ST-GCN</a></li>
 <li><a class="wikilink" href="../../en/sources/2026-04-23-sportmamba.html">SportMamba</a></li>
-</ul></section>
+</ul></div></details></section>
       </div>
       
-      <section class="related-box" id="related"><h2>Related pages</h2><div class="related-grid"><div class="related-group related-topics"><h3>Related topics<span class="related-count">3</span></h3><ul><li><a class="wikilink" href="../../en/topics/sports-ai-video-understanding.html">Sports AI Video Understanding</a></li><li><a class="wikilink" href="../../en/topics/sports-ai-roadmap.html">Sports AI Research Roadmap</a></li><li><a class="wikilink" href="../../en/topics/video-understanding.html">Video Understanding</a></li></ul></div></div></section>
-      <section class="backlinks-box" id="referenced-by"><h2>Referenced by<span class="related-count">11</span></h2><ul><li><a href="../../en/index.html">Index</a><span>Entry</span></li><li><a href="../../en/sources/2026-04-23-sportmamba.html">SportMamba：面向团队运动的非线性多目标跟踪</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-25-st-gcn.html">ST-GCN：骨架动作识别的时空图卷积基线</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-25-timesformer.html">TimeSformer：用于视频理解的分解式时空注意力</a><span>Source note</span></li><li><a href="../../en/sources/2026-05-12-trackmae.html">TrackMAE：用轨迹遮挡与预测学习运动敏感的视频表征</a><span>Source note</span></li><li><a href="../../en/sources/2026-06-29-vision-transformer.html">Vision Transformer：把图像切成 token 的通用视觉主干</a><span>Source note</span></li><li><a href="../../en/topics/sports-ai-roadmap.html">Sports AI Research Roadmap</a><span>Topic</span></li><li><a href="../../en/topics/sports-ai-video-understanding.html">Sports AI Video Understanding</a><span>Topic</span></li><li><a href="../../en/topics/video-representation-and-temporal-modeling.html">Video Representation and Temporal Modeling</a><span>Topic</span></li><li><a href="../../en/topics/video-understanding.html">Video Understanding</a><span>Topic</span></li><li><a href="../../en/topics/vision-backbones.html">Visual Representations and Backbones</a><span>Topic</span></li></ul></section>
+      <details class="reading-extra"><summary>Related pages and sources</summary><section class="related-box" id="related"><h2>Related pages</h2><div class="related-grid"><div class="related-group related-topics"><h3>Related topics<span class="related-count">3</span></h3><ul><li><a class="wikilink" href="../../en/topics/sports-ai-video-understanding.html">Sports AI Video Understanding</a></li><li><a class="wikilink" href="../../en/topics/sports-ai-roadmap.html">Sports AI Research Roadmap</a></li><li><a class="wikilink" href="../../en/topics/video-understanding.html">Video Understanding</a></li></ul></div></div></section></details>
+      <details class="reading-extra"><summary>Citing pages</summary><section class="backlinks-box" id="referenced-by"><h2>Referenced by<span class="related-count">11</span></h2><ul><li><a href="../../en/index.html">Index</a><span>Entry</span></li><li><a href="../../en/sources/2026-04-23-sportmamba.html">SportMamba：面向团队运动的非线性多目标跟踪</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-25-st-gcn.html">ST-GCN：骨架动作识别的时空图卷积基线</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-25-timesformer.html">TimeSformer：用于视频理解的分解式时空注意力</a><span>Source note</span></li><li><a href="../../en/sources/2026-05-12-trackmae.html">TrackMAE：用轨迹遮挡与预测学习运动敏感的视频表征</a><span>Source note</span></li><li><a href="../../en/sources/2026-06-29-vision-transformer.html">Vision Transformer：把图像切成 token 的通用视觉主干</a><span>Source note</span></li><li><a href="../../en/topics/sports-ai-roadmap.html">Sports AI Research Roadmap</a><span>Topic</span></li><li><a href="../../en/topics/sports-ai-video-understanding.html">Sports AI Video Understanding</a><span>Topic</span></li><li><a href="../../en/topics/video-representation-and-temporal-modeling.html">Video Representation and Temporal Modeling</a><span>Topic</span></li><li><a href="../../en/topics/video-understanding.html">Video Understanding</a><span>Topic</span></li><li><a href="../../en/topics/vision-backbones.html">Visual Representations and Backbones</a><span>Topic</span></li></ul></section></details>
+      <details class="reading-extra"><summary>Tags</summary><div class="tag-row"><a class="tag" href="../../en/tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../../en/tags.html#video-understanding">#video-understanding</a><a class="tag" href="../../en/tags.html#representation-learning">#representation-learning</a><a class="tag" href="../../en/tags.html#primary-source">#primary-source</a></div></details>
       <details class="metadata-box" id="metadata"><summary><span class="summary-label"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>Metadata</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><pre>{
   &quot;id&quot;: &quot;2026-04-25-videomae&quot;,
   &quot;type&quot;: &quot;source&quot;,

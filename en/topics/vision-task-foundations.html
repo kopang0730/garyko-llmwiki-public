@@ -27,30 +27,30 @@
   <meta name="twitter:image" content="https://wiki.garyko.com/assets/og-card.png">
   <title>Foundations of Core Vision Tasks · llmwiki</title>
   <script>try{var r=document.documentElement,t=localStorage.getItem('llmwiki.theme');if(t==='light'||t==='dark')r.dataset.theme=t;if(localStorage.getItem('llmwiki.sidebarCollapsed')==='true')r.classList.add('sidebar-collapsed')}catch(e){}</script>
-  <link rel="stylesheet" href="../../assets/wiki.css?v=20260927-theme-switch-v17">
-  <script defer src="../../assets/wiki.js?v=20260927-theme-switch-v17"></script>
+  <link rel="stylesheet" href="../../assets/wiki.css?v=20261214-reader-v18">
+  <script defer src="../../assets/wiki.js?v=20261214-reader-v18"></script>
   <noscript><style>.wiki-sidebar{position:static;transform:none;visibility:visible;width:auto;height:auto}.menu-toggle{display:none}</style></noscript>
 </head>
-<body class="kind-topic" data-page="{&quot;slug&quot;: &quot;topics/vision-task-foundations&quot;, &quot;title&quot;: &quot;分类、检测、分割、姿态与跟踪&quot;, &quot;title_en&quot;: &quot;Foundations of Core Vision Tasks&quot;, &quot;kind&quot;: &quot;topic&quot;, &quot;tags&quot;: [&quot;near-cvpr-2025&quot;, &quot;classification&quot;, &quot;object-detection&quot;], &quot;lang&quot;: &quot;en&quot;}" data-lang="en" data-asset-version="20260927-theme-switch-v17">
+<body class="kind-topic" data-page="{&quot;slug&quot;: &quot;topics/vision-task-foundations&quot;, &quot;title&quot;: &quot;分类、检测、分割、姿态与跟踪&quot;, &quot;title_en&quot;: &quot;Foundations of Core Vision Tasks&quot;, &quot;kind&quot;: &quot;topic&quot;, &quot;tags&quot;: [&quot;near-cvpr-2025&quot;, &quot;classification&quot;, &quot;object-detection&quot;], &quot;lang&quot;: &quot;en&quot;}" data-lang="en" data-asset-version="20261214-reader-v18">
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="mobile-topbar">
-    <a class="brand" href="../../en/index.html"><span class="brand-mark">L</span><span><strong>LLMWIKI</strong></span></a>
+    <a class="brand" href="../../en/index.html"><span class="brand-mark"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg></span><span><strong>LLMWiki</strong></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar" aria-label="Menu" title="Menu" data-menu-label="Menu" data-close-label="Close menu"><svg class="ui-icon menu-icon menu-icon--open" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg class="ui-icon menu-icon menu-icon--close" data-icon="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="menu-toggle-label">Menu</span></button>
   </header>
   <aside class="wiki-sidebar" id="wiki-sidebar">
     <button class="sidebar-collapse-toggle" type="button" aria-expanded="true" aria-controls="sidebar-panel" aria-label="Collapse sidebar" title="Collapse sidebar" data-collapse-label="Collapse sidebar" data-expand-label="Expand sidebar"><svg class="ui-icon sidebar-icon sidebar-icon--collapse" data-icon="panel-left-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg><svg class="ui-icon sidebar-icon sidebar-icon--expand" data-icon="panel-left-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/></svg></button>
-    <a class="brand" href="../../en/index.html"><span class="brand-mark">L</span><span><strong>LLMWIKI</strong><em>Research Encyclopedia</em></span></a>
+    <a class="brand" href="../../en/index.html"><span class="brand-mark"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg></span><span><strong>LLMWiki</strong><em>Research Encyclopedia</em></span></a>
     <div class="sidebar-panel" id="sidebar-panel">
       <form class="search-box" role="search"><label class="visually-hidden" for="site-search">Search llmwiki</label><svg class="ui-icon search-icon" data-icon="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="site-search" type="search" placeholder="Search llmwiki" autocomplete="off"><div id="search-results" class="search-results"></div><p id="search-status" class="visually-hidden" role="status" aria-live="polite"></p></form>
       <nav class="sidebar-nav">
-<h2>Entry</h2><ul>
-<li><a href="../../en/catalog.html">Full paper catalog</a></li>
-<li><a href="../../en/index.html">Research map</a></li>
-<li><a href="../../en/llm-wiki.html">LLM Wiki Pattern</a></li>
-<li><a href="../../en/main.html">Reading portal</a></li>
-<li><a href="../../en/tags.html">Tags</a></li>
+<ul class="nav-shortcuts">
+<li><a href="../../en/index.html"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg>Research map</a></li>
+<li><a href="../../en/main.html"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg>Reading portal</a></li>
+<li><a href="../../en/catalog.html"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg>Full paper catalog</a></li>
+<li><a href="../../en/tags.html"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Tags</a></li>
+<li><a href="../../en/llm-wiki.html"><svg class="ui-icon" data-icon="book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3Z"/><path d="M21 18a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3Z"/></svg>About LLM Wiki</a></li>
 </ul>
-<h2>Foundations</h2><ul>
+<details class="nav-group" open><summary data-count="8"><h2>Foundations</h2></summary><ul>
 <li><a href="../../en/topics/computer-vision-overview.html">Computer Vision Overview</a></li>
 <li><a href="../../en/topics/datasets-metrics-and-benchmark-reliability.html">Datasets &amp; Evaluation</a></li>
 <li><a href="../../en/topics/diffusion-models.html">Diffusion Models</a></li>
@@ -59,8 +59,8 @@
 <li><a href="../../en/topics/vision-language-foundations.html">Vision-Language Foundations</a></li>
 <li><a class="active" aria-current="page" href="../../en/topics/vision-task-foundations.html">Core Vision Tasks</a></li>
 <li><a href="../../en/topics/visual-generation-foundations.html">Visual Generation Foundations</a></li>
-</ul>
-<h2>Research topics</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="12"><h2>Research topics</h2></summary><ul>
 <li><a href="../../en/topics/3d-gaussian-splatting.html">3D Gaussian Splatting</a></li>
 <li><a href="../../en/topics/diffusion-efficiency-engineering.html">Diffusion Efficiency</a></li>
 <li><a href="../../en/topics/gaussian-image-representation.html">Gaussian Image Representations</a></li>
@@ -73,11 +73,11 @@
 <li><a href="../../en/topics/video-generation.html">Video Generation</a></li>
 <li><a href="../../en/topics/video-understanding.html">Video Understanding</a></li>
 <li><a href="../../en/topics/vision-language.html">Vision-Language</a></li>
-</ul>
-<h2>Roadmaps</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="1"><h2>Roadmaps</h2></summary><ul>
 <li><a href="../../en/topics/sports-ai-roadmap.html">Sports AI</a></li>
-</ul>
-<h2>Entities</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="9"><h2>Entities</h2></summary><ul>
 <li><a href="../../en/entities/clip.html">CLIP 系列模型（CLIP Family）</a></li>
 <li><a href="../../en/entities/clip-retrieval-benchmarks.html">图文检索与组合性评测集（Image-Text Retrieval Benchmarks）</a></li>
 <li><a href="../../en/entities/colpali.html">ColPali 与视觉文档检索（ColPali）</a></li>
@@ -87,8 +87,8 @@
 <li><a href="../../en/entities/sportsmot.html">SportsMOT</a></li>
 <li><a href="../../en/entities/unified-image-generation-editing.html">图像生成与编辑统一建模</a></li>
 <li><a href="../../en/entities/video-editing-understanding.html">视频编辑理解</a></li>
-</ul>
-<h2>Claims</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="8"><h2>Claims</h2></summary><ul>
 <li><a href="../../en/claims/claim-current-models-still-struggle-to-understand-video-editing.html">General Vid-LLMs Still Struggle With Editing-Element Recognition, Reasoning, and Functional Judgment</a></li>
 <li><a href="../../en/claims/claim-dit-is-becoming-the-default-scalable-generation-backbone.html">DiT and Transformer-Style Denoisers Are Now Major Scalable Generative Backbones</a></li>
 <li><a href="../../en/claims/claim-image-text-retrieval-baseline-and-specialization.html">双塔负责可扩展召回，细粒度模块负责精排与关系匹配</a></li>
@@ -97,8 +97,8 @@
 <li><a href="../../en/claims/claim-image-text-retrieval-data-quality.html">图文检索的主要瓶颈仍包括数据质量、分布与概念覆盖</a></li>
 <li><a href="../../en/claims/claim-image-text-retrieval-unified-embedding.html">统一多模态向量需要同时验证任务意图、跨域泛化与检索成本</a></li>
 <li><a href="../../en/claims/claim-unified-models-may-outcompete-specialized-image-pipelines.html">Unified Image Models Show Multi-Task and Workflow Benefits; Overall Performance Leadership Remains Unverified</a></li>
-</ul>
-<h2>Questions</h2><ul>
+</ul></details>
+<details class="nav-group"><summary data-count="12"><h2>Questions</h2></summary><ul>
 <li><a href="../../en/questions/question-badminton-stroke-correction-demo.html">羽毛球挥拍动作纠正 demo 应如何定义</a></li>
 <li><a href="../../en/questions/question-data-vs-architecture-in-image-editing.html">图像编辑的进步主要来自数据扩展还是架构升级</a></li>
 <li><a href="../../en/questions/question-dino-features-for-3dgs-semantics.html">DINO 密集特征如何迁移到三维高斯语义分割？</a></li>
@@ -111,48 +111,30 @@
 <li><a href="../../en/questions/question-image-text-retrieval-unified-embedding.html">统一多模态向量是否真的能跨任务、跨语言泛化？</a></li>
 <li><a href="../../en/questions/question-motion-defined-text-human-machine-gap.html">Motion-Defined Text Gap</a></li>
 <li><a href="../../en/questions/question-will-unified-image-models-sustain-their-advantage.html">统一图像模型与专用或模块化流水线如何分工</a></li>
-</ul>
+</ul></details>
 </nav>
     </div>
   </aside>
   <div class="nav-backdrop" data-nav-backdrop hidden></div>
   <main class="wiki-page" id="content" tabindex="-1">
-    <header class="page-tabs"><nav class="language-switch" aria-label="Language"><span class="language-switch-icon"><svg class="ui-icon" data-icon="languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><a class="" href="../../topics/vision-task-foundations.html">中文</a><a class="selected-lang" href="../../en/topics/vision-task-foundations.html">English</a></nav><div class="theme-switch" role="group" aria-label="Appearance" hidden><button type="button" data-theme-choice="system" aria-pressed="false" aria-label="Follow system" title="Follow system"><svg class="ui-icon" data-icon="monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></button><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="ui-icon" data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="ui-icon" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div><span class="selected" data-page-surface="article" aria-current="page"><svg class="ui-icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Article</span></span><a href="../../en/index.html" data-page-surface="graph"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg><span>Research map</span></a><a href="../../en/main.html" data-page-surface="portal"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Reading portal</span></a><a href="#metadata"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>Metadata</span></a></header>
+    <header class="page-tabs"><div class="reader-settings"><nav class="language-switch" aria-label="Language"><span class="language-switch-icon"><svg class="ui-icon" data-icon="languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><a class="" href="../../topics/vision-task-foundations.html">中文</a><a class="selected-lang" href="../../en/topics/vision-task-foundations.html">English</a></nav><div class="theme-switch" role="group" aria-label="Appearance" hidden><button type="button" data-theme-choice="system" aria-pressed="false" aria-label="Follow system" title="Follow system"><svg class="ui-icon" data-icon="monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></button><button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="ui-icon" data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button><button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="ui-icon" data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></div></div><span class="selected" data-page-surface="article" aria-current="page"><svg class="ui-icon" data-icon="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Article</span></span><a href="../../en/index.html" data-page-surface="graph"><svg class="ui-icon" data-icon="network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M12 8v8"/></svg><span>Research map</span></a><a href="../../en/main.html" data-page-surface="portal"><svg class="ui-icon" data-icon="layout-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Reading portal</span></a><a href="../../en/catalog.html" data-page-surface="catalog"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>Full paper catalog</span></a></header>
     <article class="article-shell">
       
       <header class="article-header" data-motion="reveal">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../en/index.html">Main page</a><span class="crumb-sep" aria-hidden="true">›</span><span>Topic</span><span class="crumb-sep" aria-hidden="true">›</span><strong>Foundations of Core Vision Tasks</strong></nav>
-        <p class="eyebrow">Topic · Updated 2026-07-14</p>
+        <div class="reading-meta"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../en/index.html">Main page</a><span class="crumb-sep" aria-hidden="true">›</span><span>Topic</span><span class="crumb-sep" aria-hidden="true">›</span><strong>Foundations of Core Vision Tasks</strong></nav><span class="eyebrow">Updated 2026-07-14</span></div>
         <h1><span class="title-main">Foundations of Core Vision Tasks</span></h1>
         <p class="article-summary">用输出结构区分分类、目标检测、语义/实例分割、姿态估计和多目标跟踪，并解释它们怎样共享表示又需要不同标注与指标。</p>
         <p class="article-actions"><a class="btn btn-primary" href="#推荐阅读顺序">Follow the reading order<span aria-hidden="true"> →</span></a></p>
-        <div class="tag-row"><a class="tag" href="../../en/tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../../en/tags.html#classification">#classification</a><a class="tag" href="../../en/tags.html#object-detection">#object-detection</a></div>
+
       </header>
       <div class="article-layout has-rail">
         <aside class="article-rail"><details class="toc" open><summary><span class="summary-label"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>Contents</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#一句话定义">一句话定义</a></li><li><a href="#一张图看懂原理">一张图看懂原理</a></li><li><a href="#前置概念与术语">前置概念与术语</a></li><li><a href="#历史演化">历史演化</a></li><li><a href="#核心机制">核心机制</a></li><li><a href="#主要方法分支">主要方法分支</a></li><li><a href="#奠基论文导读">奠基论文导读</a></li><li><a href="#常见误区与局限">常见误区与局限</a></li><li><a href="#与研究专题的关系">与研究专题的关系</a></li><li><a href="#推荐阅读顺序">推荐阅读顺序</a></li><li><a href="#证据基础">证据基础</a></li><li><a href="#相关页面">相关页面</a></li></ol></details></aside>
-        <section class="article-content" lang="zh-CN"><p class="translation-notice" role="note">English translation pending — this page shows the Chinese original.</p>
-<section class="topic-hero-grid" data-motion="reveal">
-  <section class="judgment-panel topic-judgment">
-    <p class="section-kicker">Foundation</p>
-    <h2>Foundations of Core Vision Tasks</h2>
-    <p>用输出结构区分分类、目标检测、语义/实例分割、姿态估计和多目标跟踪，并解释它们怎样共享表示又需要不同标注与指标。</p>
-    <div class="judgment-meta"><span>11 Source notes</span><span>1 Open questions</span></div>
-  </section>
-  <section class="reading-path">
-    <p class="section-kicker">Learning path</p>
-    <ol><li><strong>Definition</strong><span>Clarify what it is</span></li><li><strong>Mechanism</strong><span>Follow the information flow</span></li><li><strong>Evolution</strong><span>Locate landmark papers</span></li><li><strong>Research</strong><span>Continue into active topics</span></li></ol>
-  </section>
-</section>
-<section class="method-map" data-motion="reveal" aria-label="Concept map">
-  <div class="method-map-heading"><div><p class="section-kicker">Concept map</p><h2>From intuition to research connections</h2></div><span>11 Source notes</span></div>
-  <div class="method-map-track"><div class="method-node"><span>1</span><strong>Definition</strong><small>Clarify what it is</small></div><div class="method-node"><span>2</span><strong>Mechanism</strong><small>Follow the information flow</small></div><div class="method-node"><span>3</span><strong>Evolution</strong><small>Locate landmark papers</small></div><div class="method-node"><span>4</span><strong>Research</strong><small>Continue into active topics</small></div></div>
-</section>
-<h2 id="一句话定义">一句话定义</h2>
+        <section class="article-content" lang="zh-CN"><p class="translation-notice" role="note">English translation pending — this page shows the Chinese original.</p><section class="topic-hero-grid" data-motion="reveal"><div class="method-map"><a href="#related"><strong>11</strong> Source notes</a><a href="#related"><strong>1</strong> Open questions</a></div></section><div class="reading-tools"><span>Sections · 12</span><button hidden type="button" data-reading-toggle data-open="Expand all" data-close="Collapse all">Expand all</button></div><details class="reading-section"><summary><h2 id="一句话定义">一句话定义</h2></summary><div class="reading-body">
 <p>核心视觉任务的差别首先在输出：分类给整图标签，检测给物体类别与框，分割给像素标签或实例掩码，姿态给结构化关键点，跟踪则在连续帧中维持对象身份与轨迹。</p>
 <p>它们可以共享同一个主干，但不能用同一指标互相替代；检测准确不保证姿态正确，单帧分割也不保证跨帧身份稳定。</p>
-<h2 id="一张图看懂原理">一张图看懂原理</h2>
+</div></details><details class="reading-section"><summary><h2 id="一张图看懂原理">一张图看懂原理</h2></summary><div class="reading-body">
 <figure class="wiki-visual wiki-visual--map" data-visual-id="vision-task-output-map" aria-labelledby="visual-vision-task-output-map-title" aria-describedby="visual-vision-task-output-map-alt" data-motion="reveal"><header class="wiki-visual-header"><p class="wiki-visual-question">每种核心视觉任务到底要求模型输出什么？</p><div class="wiki-visual-title" id="visual-vision-task-output-map-title" role="heading" aria-level="3">同一张图可以对应五种不同答案</div><p class="wiki-visual-explanation">输出越结构化，标注和匹配越复杂。分类只问“有什么”，跟踪还必须回答“这一帧和上一帧是不是同一个”。</p></header><ol class="wiki-visual-items"><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">01</span><strong>分类</strong><small>一张图或片段对应类别概率，不要求指出物体位置</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">02</span><strong>目标检测</strong><small>为每个物体输出类别、边界框和置信度</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">03</span><strong>语义/实例分割</strong><small>为像素赋类，并在实例分割中分开同类个体</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">04</span><strong>姿态估计</strong><small>输出人体或物体的关键点、连接与置信度</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">05</span><strong>多目标跟踪</strong><small>跨帧连接检测或特征，为每个对象维持 ID 和轨迹</small></li></ol><figcaption><span>Diagram evidence</span><a class="wikilink" href="../../en/sources/2026-07-14-alexnet.html">AlexNet</a>、<a class="wikilink" href="../../en/sources/2026-07-14-faster-r-cnn.html">Faster R-CNN</a>、<a class="wikilink" href="../../en/sources/2026-07-14-mask-r-cnn.html">Mask R-CNN</a>、<a class="wikilink" href="../../en/sources/2026-04-24-sportsmot.html">SportsMOT</a></figcaption><p class="sr-only" id="visual-vision-task-output-map-alt">分类输出标签，检测输出类别框，语义分割输出像素类别，实例分割和姿态输出个体结构，跟踪输出跨帧身份轨迹。</p></figure>
-<h2 id="前置概念与术语">前置概念与术语</h2>
+</div></details><details class="reading-section"><summary><h2 id="前置概念与术语">前置概念与术语</h2></summary><div class="reading-body">
 <ul>
 <li><strong>类别（class）</strong>：任务预先定义的语义集合；开放世界中类别可能不完整。</li>
 <li><strong>边界框（bounding box）</strong>：通常用中心/宽高或角点描述物体矩形范围。</li>
@@ -165,9 +147,9 @@
 <li><strong>身份切换（ID switch）</strong>：跟踪器把一个真实对象错误换到另一 ID。</li>
 <li><strong>遮挡（occlusion）</strong>：对象部分或完全不可见，是姿态与跟踪的核心困难。</li>
 </ul>
-<h2 id="历史演化">历史演化</h2>
+</div></details><details class="reading-section"><summary><h2 id="历史演化">历史演化</h2></summary><div class="reading-body">
 <figure class="wiki-visual wiki-visual--timeline" data-visual-id="vision-task-history" aria-labelledby="visual-vision-task-history-title" aria-describedby="visual-vision-task-history-alt" data-motion="reveal"><header class="wiki-visual-header"><p class="wiki-visual-question">核心视觉任务怎样从分类表示逐步扩展？</p><div class="wiki-visual-title" id="visual-vision-task-history-title" role="heading" aria-level="3">从整图标签到可提示、可追踪的结构输出</div><p class="wiki-visual-explanation">时间线按输出结构变化组织：先学习整图表示，再加入候选定位、像素预测、实例对齐、集合预测和可提示接口。</p></header><ol class="wiki-visual-items"><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">01</span><strong>2012 · 整图分类</strong><small>深度网络从大规模标签学习层级视觉表示</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">02</span><strong>2015 · 定位与像素</strong><small>Faster R-CNN 学候选区域，FCN 端到端输出密集类别</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">03</span><strong>2017 · 实例与对齐</strong><small>Mask R-CNN 用 RoIAlign 和 mask 分支分开同类个体</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">04</span><strong>2020 · 集合预测</strong><small>DETR 用 object query 与二分匹配减少 anchor/proposal/NMS 依赖</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">05</span><strong>2023 · 提示式分割</strong><small>SAM 把点、框、粗 mask 变成通用分割接口</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">06</span><strong>当前 · 视频与开放世界</strong><small>跟踪、开放词汇、交互提示和多任务系统共同扩展输出边界</small></li></ol><figcaption><span>Diagram evidence</span><a class="wikilink" href="../../en/sources/2026-07-14-alexnet.html">AlexNet</a>、<a class="wikilink" href="../../en/sources/2026-07-14-faster-r-cnn.html">Faster R-CNN</a>、<a class="wikilink" href="../../en/sources/2026-07-14-fcn.html">FCN</a>、<a class="wikilink" href="../../en/sources/2026-07-14-mask-r-cnn.html">Mask R-CNN</a>、<a class="wikilink" href="../../en/sources/2026-06-29-detr.html">DETR</a>、<a class="wikilink" href="../../en/sources/2026-06-29-segment-anything.html">SAM</a></figcaption><p class="sr-only" id="visual-vision-task-history-alt">2012 分类转折，2015 检测与全卷积分割，2017 实例分割，2020 DETR 集合预测，2023 SAM 可提示分割，随后多任务基础模型与视频关联发展。</p></figure>
-<h2 id="核心机制">核心机制</h2>
+</div></details><details class="reading-section"><summary><h2 id="核心机制">核心机制</h2></summary><div class="reading-body">
 <ol>
 <li><strong>分类</strong>：主干汇聚空间特征，分类头输出类别概率；训练常用交叉熵，评测 top-k 或多标签指标。</li>
 <li><strong>检测</strong>：预测一组带位置的对象，必须处理类别、坐标、重复预测和正负匹配。Faster R-CNN 用 proposal；DETR 用集合匹配。</li>
@@ -175,7 +157,7 @@
 <li><strong>姿态</strong>：可自顶向下先检测人再估关键点，也可自底向上先找全图关键点再组装。关键点置信与骨架结构影响后续动作模型。</li>
 <li><strong>跟踪</strong>：通常组合检测、外观表示、运动模型和数据关联；遮挡后重新识别与摄像机运动决定 ID 稳定。</li>
 </ol>
-<h2 id="主要方法分支">主要方法分支</h2>
+</div></details><details class="reading-section"><summary><h2 id="主要方法分支">主要方法分支</h2></summary><div class="reading-body">
 <figure class="wiki-visual wiki-visual--flow" data-visual-id="vision-task-pipeline" aria-labelledby="visual-vision-task-pipeline-title" aria-describedby="visual-vision-task-pipeline-alt" data-motion="reveal"><header class="wiki-visual-header"><p class="wiki-visual-question">体育或视频系统怎样把检测、姿态和跟踪接起来？</p><div class="wiki-visual-title" id="visual-vision-task-pipeline-title" role="heading" aria-level="3">从单帧感知到跨帧状态</div><p class="wiki-visual-explanation">每一步都可能产生误差并向后传递。动作识别或战术分析的失败，不应自动归因于最后的时序模型。</p></header><ol class="wiki-visual-items"><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">01</span><strong>帧级检测/分割</strong><small>找到人、球、场地和可见区域</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">02</span><strong>姿态与外观</strong><small>提取关键点、局部特征与置信度</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">03</span><strong>数据关联</strong><small>结合运动与外观保持跨帧身份</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">04</span><strong>轨迹与骨架序列</strong><small>形成可供动作、事件和状态模型使用的结构化输入</small></li><li class="wiki-visual-item"><span class="wiki-visual-index" aria-hidden="true">05</span><strong>下游判断</strong><small>输出动作类别、质量、战术状态或规则化事件</small></li></ol><figcaption><span>Diagram evidence</span><a class="wikilink" href="../../en/sources/2026-04-25-openpose.html">OpenPose</a>、<a class="wikilink" href="../../en/sources/2026-04-24-sportsmot.html">SportsMOT</a>、<a class="wikilink" href="../../en/sources/2026-04-25-st-gcn.html">ST-GCN</a></figcaption><p class="sr-only" id="visual-vision-task-pipeline-alt">视频帧先经检测分割，再估姿态和外观，随后数据关联形成轨迹，最终动作或比赛状态模块使用结构化序列。</p></figure>
 <ul>
 <li><strong>两阶段 vs 一阶段/集合检测</strong>：候选精排、密集直接预测和 object-query 集合预测的速度—收敛—小目标取舍不同。</li>
@@ -184,7 +166,7 @@
 <li><strong>tracking-by-detection vs 联合跟踪</strong>：模块化系统易调试，联合系统可共享特征但训练和错误归因更难。</li>
 <li><strong>封闭类别 vs 开放词汇/提示式视觉</strong>：自然语言和交互提示扩展类别，但对齐和域外可靠性需要额外测试。</li>
 </ul>
-<h2 id="奠基论文导读">奠基论文导读</h2>
+</div></details><details class="reading-section"><summary><h2 id="奠基论文导读">奠基论文导读</h2></summary><div class="reading-body">
 <ol>
 <li><strong><a class="wikilink" href="../../en/sources/2026-07-14-alexnet.html">AlexNet</a></strong>：分类表示的现代起点。</li>
 <li><strong><a class="wikilink" href="../../en/sources/2026-07-14-faster-r-cnn.html">Faster R-CNN</a></strong>：proposal、anchor、分类与 box 回归的两阶段检测。</li>
@@ -196,7 +178,7 @@
 <li><strong><a class="wikilink" href="../../en/sources/2026-04-25-st-gcn.html">ST-GCN</a></strong>：姿态关键点怎样进入时空动作表示。</li>
 <li><strong><a class="wikilink" href="../../en/sources/2026-04-24-sportsmot.html">SportsMOT</a></strong>：体育场景中的多目标跟踪、遮挡与相似外观。</li>
 </ol>
-<h2 id="常见误区与局限">常见误区与局限</h2>
+</div></details><details class="reading-section"><summary><h2 id="常见误区与局限">常见误区与局限</h2></summary><div class="reading-body">
 <ul>
 <li><strong>误区：检测框准，分割和姿态就准。</strong> 框只约束粗位置，内部边界与关键点可能仍错。</li>
 <li><strong>误区：跟踪就是逐帧检测。</strong> 跟踪还要处理 ID、遮挡、重现和时间一致。</li>
@@ -205,21 +187,21 @@
 <li><strong>局限：标注定义可能含糊。</strong> 遮挡关键点、群体边界、反射/拖影小球和身份真值都需要协议。</li>
 <li><strong>局限：级联误差。</strong> 上游漏检无法由下游关联修复；评测应既测模块，也测端到端任务。</li>
 </ul>
-<h2 id="与研究专题的关系">与研究专题的关系</h2>
+</div></details><details class="reading-section"><summary><h2 id="与研究专题的关系">与研究专题的关系</h2></summary><div class="reading-body">
 <ul>
 <li><a class="wikilink" href="../../en/topics/sports-ai-video-understanding.html">Sports AI Video Understanding</a> 研究怎样把检测、轨迹、姿态与比赛语义连接起来。</li>
 <li><a class="wikilink" href="../../en/topics/video-understanding.html">Video Understanding</a> 关注帧级输出怎样变成事件、关系与长时推理。</li>
 <li><a class="wikilink" href="../../en/topics/image-text-retrieval.html">Image-Text Retrieval</a> 与 <a class="wikilink" href="../../en/topics/vision-language.html">Vision-Language</a> 把类别空间扩展到自然语言和开放词汇。</li>
 <li><a class="wikilink" href="../../en/topics/sports-ai-roadmap.html">Sports AI Research Roadmap</a> 用这些基础任务定义可执行 Demo 与止损条件。</li>
 </ul>
-<h2 id="推荐阅读顺序">推荐阅读顺序</h2>
+</div></details><details class="reading-section"><summary><h2 id="推荐阅读顺序">推荐阅读顺序</h2></summary><div class="reading-body">
 <ol>
 <li>用输出地图区分五个任务，并为每个任务写出最小真值格式。</li>
 <li>对照 Faster R-CNN 与 DETR，理解 proposal/anchor 与集合预测。</li>
 <li>对照 FCN、U-Net、Mask R-CNN 与 SAM，理解语义、实例和提示分割。</li>
 <li>最后读 ST-GCN 与 SportsMOT，理解姿态/跟踪如何把空间问题扩展到时间。</li>
 </ol>
-<h2 id="证据基础">证据基础</h2>
+</div></details><details class="reading-section"><summary><h2 id="证据基础">证据基础</h2></summary><div class="reading-body">
 <ul>
 <li>分类：<a class="wikilink" href="../../en/sources/2026-07-14-alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks：AlexNet 与深度视觉转折</a>。</li>
 <li>检测：<a class="wikilink" href="../../en/sources/2026-07-14-faster-r-cnn.html">Faster R-CNN：共享特征的区域提议网络</a>、<a class="wikilink" href="../../en/sources/2026-06-29-detr.html">DETR：把目标检测改写成 Transformer set prediction</a>。</li>
@@ -227,18 +209,19 @@
 <li>姿态与骨架：<a class="wikilink" href="../../en/sources/2026-04-25-openpose.html">OpenPose：OpenPose 是早期多人 2D 关键点检测工具。</a>、<a class="wikilink" href="../../en/sources/2026-04-25-st-gcn.html">ST-GCN：骨架动作识别的时空图卷积基线</a>。</li>
 <li>跟踪：<a class="wikilink" href="../../en/sources/2026-04-24-sportsmot.html">SportsMOT：多运动场景的大规模球员多目标跟踪基准</a>。</li>
 </ul>
-<h2 id="相关页面">相关页面</h2>
+</div></details><details class="reading-section"><summary><h2 id="相关页面">相关页面</h2></summary><div class="reading-body">
 <ul>
 <li><a class="wikilink" href="../../en/topics/computer-vision-overview.html">计算机视觉概览</a></li>
 <li><a class="wikilink" href="../../en/topics/vision-backbones.html">图像表示与视觉主干网络</a></li>
 <li><a class="wikilink" href="../../en/topics/video-representation-and-temporal-modeling.html">视频表示与时序建模</a></li>
 <li><a class="wikilink" href="../../en/topics/sports-ai-video-understanding.html">体育 AI 视频理解</a></li>
 <li><a class="wikilink" href="../../en/topics/sports-ai-roadmap.html">体育 AI 应用与研究路线</a></li>
-</ul></section>
+</ul></div></details></section>
       </div>
       
-      <section class="related-box" id="related"><h2>Related pages</h2><div class="related-grid"><div class="related-group related-related_topics"><h3>Related topics<span class="related-count">5</span></h3><ul><li><a class="wikilink" href="../../en/topics/computer-vision-overview.html">Computer Vision Overview</a></li><li><a class="wikilink" href="../../en/topics/vision-backbones.html">Visual Representations and Backbones</a></li><li><a class="wikilink" href="../../en/topics/video-representation-and-temporal-modeling.html">Video Representation and Temporal Modeling</a></li><li><a class="wikilink" href="../../en/topics/sports-ai-video-understanding.html">Sports AI Video Understanding</a></li><li><a class="wikilink" href="../../en/topics/sports-ai-roadmap.html">Sports AI Research Roadmap</a></li></ul></div><div class="related-group related-related_entities"><h3>Related entities<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../../en/entities/sportsmot.html">SportsMOT</a></li></ul></div><div class="related-group related-open_questions"><h3>Open questions<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../../en/questions/question-badminton-stroke-correction-demo.html">羽毛球挥拍动作纠正 demo 应如何定义</a></li></ul></div><div class="related-group related-source_notes"><h3>Source notes<span class="related-count">11</span></h3><ul><li><a class="wikilink" href="../../en/sources/2026-07-14-alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks：AlexNet 与深度视觉转折</a></li><li><a class="wikilink" href="../../en/sources/2026-07-14-faster-r-cnn.html">Faster R-CNN：共享特征的区域提议网络</a></li><li><a class="wikilink" href="../../en/sources/2026-06-29-detr.html">DETR：把目标检测改写成 Transformer set prediction</a></li><li><a class="wikilink" href="../../en/sources/2026-07-14-fcn.html">Fully Convolutional Networks for Semantic Segmentation：全卷积语义分割</a></li><li><a class="wikilink" href="../../en/sources/2026-07-14-u-net.html">U-Net：编码器—解码器与跳跃连接的医学图像分割</a></li><li><a class="wikilink" href="../../en/sources/2026-07-14-mask-r-cnn.html">Mask R-CNN：实例分割与 RoIAlign</a></li><li><a class="wikilink" href="../../en/sources/2026-06-29-segment-anything.html">Segment Anything：把分割做成可提示的视觉基础模型</a></li><li><a class="wikilink" href="../../en/sources/2026-04-25-st-gcn.html">ST-GCN：骨架动作识别的时空图卷积基线</a></li><li><a class="wikilink" href="../../en/sources/2026-04-24-sportsmot.html">SportsMOT：多运动场景的大规模球员多目标跟踪基准</a></li><li><a class="wikilink" href="../../en/sources/2026-04-25-openpose.html">OpenPose：OpenPose 是早期多人 2D 关键点检测工具。</a></li><li><a class="wikilink" href="../../en/sources/2026-04-25-mmpose.html">MMPose / RTMPose：MMPose 提供 2D/3D 姿态估计工具链，RTMPose 强调实时部署。</a></li></ul></div></div></section>
-      <section class="backlinks-box" id="referenced-by"><h2>Referenced by<span class="related-count">8</span></h2><ul><li><a href="../../en/index.html">Index</a><span>Entry</span></li><li><a href="../../en/sources/2026-07-14-faster-r-cnn.html">Faster R-CNN：共享特征的区域提议网络</a><span>Source note</span></li><li><a href="../../en/sources/2026-07-14-fcn.html">Fully Convolutional Networks for Semantic Segmentation：全卷积语义分割</a><span>Source note</span></li><li><a href="../../en/sources/2026-07-14-mask-r-cnn.html">Mask R-CNN：实例分割与 RoIAlign</a><span>Source note</span></li><li><a href="../../en/sources/2026-07-14-u-net.html">U-Net：编码器—解码器与跳跃连接的医学图像分割</a><span>Source note</span></li><li><a href="../../en/topics/3d-gaussian-splatting.html">Gaussian Research Map: Representation, Semantics, Mapping, and 2D Images</a><span>Topic</span></li><li><a href="../../en/topics/computer-vision-overview.html">Computer Vision Overview</a><span>Topic</span></li><li><a href="../../en/topics/vision-backbones.html">Visual Representations and Backbones</a><span>Topic</span></li></ul></section>
+      <details class="reading-extra"><summary>Related pages and sources</summary><section class="related-box" id="related"><h2>Related pages</h2><div class="related-grid"><div class="related-group related-related_topics"><h3>Related topics<span class="related-count">5</span></h3><ul><li><a class="wikilink" href="../../en/topics/computer-vision-overview.html">Computer Vision Overview</a></li><li><a class="wikilink" href="../../en/topics/vision-backbones.html">Visual Representations and Backbones</a></li><li><a class="wikilink" href="../../en/topics/video-representation-and-temporal-modeling.html">Video Representation and Temporal Modeling</a></li><li><a class="wikilink" href="../../en/topics/sports-ai-video-understanding.html">Sports AI Video Understanding</a></li><li><a class="wikilink" href="../../en/topics/sports-ai-roadmap.html">Sports AI Research Roadmap</a></li></ul></div><div class="related-group related-related_entities"><h3>Related entities<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../../en/entities/sportsmot.html">SportsMOT</a></li></ul></div><div class="related-group related-open_questions"><h3>Open questions<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../../en/questions/question-badminton-stroke-correction-demo.html">羽毛球挥拍动作纠正 demo 应如何定义</a></li></ul></div><div class="related-group related-source_notes"><h3>Source notes<span class="related-count">11</span></h3><ul><li><a class="wikilink" href="../../en/sources/2026-07-14-alexnet.html">ImageNet Classification with Deep Convolutional Neural Networks：AlexNet 与深度视觉转折</a></li><li><a class="wikilink" href="../../en/sources/2026-07-14-faster-r-cnn.html">Faster R-CNN：共享特征的区域提议网络</a></li><li><a class="wikilink" href="../../en/sources/2026-06-29-detr.html">DETR：把目标检测改写成 Transformer set prediction</a></li><li><a class="wikilink" href="../../en/sources/2026-07-14-fcn.html">Fully Convolutional Networks for Semantic Segmentation：全卷积语义分割</a></li><li><a class="wikilink" href="../../en/sources/2026-07-14-u-net.html">U-Net：编码器—解码器与跳跃连接的医学图像分割</a></li><li><a class="wikilink" href="../../en/sources/2026-07-14-mask-r-cnn.html">Mask R-CNN：实例分割与 RoIAlign</a></li><li><a class="wikilink" href="../../en/sources/2026-06-29-segment-anything.html">Segment Anything：把分割做成可提示的视觉基础模型</a></li><li><a class="wikilink" href="../../en/sources/2026-04-25-st-gcn.html">ST-GCN：骨架动作识别的时空图卷积基线</a></li><li><a class="wikilink" href="../../en/sources/2026-04-24-sportsmot.html">SportsMOT：多运动场景的大规模球员多目标跟踪基准</a></li><li><a class="wikilink" href="../../en/sources/2026-04-25-openpose.html">OpenPose：OpenPose 是早期多人 2D 关键点检测工具。</a></li><li><a class="wikilink" href="../../en/sources/2026-04-25-mmpose.html">MMPose / RTMPose：MMPose 提供 2D/3D 姿态估计工具链，RTMPose 强调实时部署。</a></li></ul></div></div></section></details>
+      <details class="reading-extra"><summary>Citing pages</summary><section class="backlinks-box" id="referenced-by"><h2>Referenced by<span class="related-count">8</span></h2><ul><li><a href="../../en/index.html">Index</a><span>Entry</span></li><li><a href="../../en/sources/2026-07-14-faster-r-cnn.html">Faster R-CNN：共享特征的区域提议网络</a><span>Source note</span></li><li><a href="../../en/sources/2026-07-14-fcn.html">Fully Convolutional Networks for Semantic Segmentation：全卷积语义分割</a><span>Source note</span></li><li><a href="../../en/sources/2026-07-14-mask-r-cnn.html">Mask R-CNN：实例分割与 RoIAlign</a><span>Source note</span></li><li><a href="../../en/sources/2026-07-14-u-net.html">U-Net：编码器—解码器与跳跃连接的医学图像分割</a><span>Source note</span></li><li><a href="../../en/topics/3d-gaussian-splatting.html">Gaussian Research Map: Representation, Semantics, Mapping, and 2D Images</a><span>Topic</span></li><li><a href="../../en/topics/computer-vision-overview.html">Computer Vision Overview</a><span>Topic</span></li><li><a href="../../en/topics/vision-backbones.html">Visual Representations and Backbones</a><span>Topic</span></li></ul></section></details>
+      <details class="reading-extra"><summary>Tags</summary><div class="tag-row"><a class="tag" href="../../en/tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../../en/tags.html#classification">#classification</a><a class="tag" href="../../en/tags.html#object-detection">#object-detection</a></div></details>
       <details class="metadata-box" id="metadata"><summary><span class="summary-label"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>Metadata</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><pre>{
   &quot;id&quot;: &quot;topic-vision-task-foundations&quot;,
   &quot;type&quot;: &quot;topic&quot;,
