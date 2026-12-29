@@ -121,7 +121,7 @@
     <article class="article-shell">
       
       <header class="article-header" data-motion="reveal">
-        <div class="reading-meta"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../en/index.html">Main page</a><span class="crumb-sep" aria-hidden="true">›</span><span>Entity</span><span class="crumb-sep" aria-hidden="true">›</span><strong>扩散 Transformer</strong></nav><span class="eyebrow">Updated 2026-07-12</span></div>
+        <div class="reading-meta"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../en/index.html">Main page</a><span class="crumb-sep" aria-hidden="true">›</span><span>Entity</span><span class="crumb-sep" aria-hidden="true">›</span><strong>扩散 Transformer</strong></nav><span class="eyebrow">Updated 2026-12-29</span></div>
         <h1><span class="title-main">扩散 Transformer</span></h1>
         
         <p class="article-actions"><a class="btn btn-primary" href="../../en/topics/image-generation.html">Back to topic: Image Generation<span aria-hidden="true"> →</span></a></p>
@@ -130,13 +130,9 @@
       <div class="article-layout has-rail">
         <aside class="article-rail"><details class="toc" open><summary><span class="summary-label"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>Contents</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#概述">概述</a></li><li><a href="#这个实体为什么重要">这个实体为什么重要</a></li><li><a href="#当前观察到的演化方向">当前观察到的演化方向</a><ol><li class="toc-sub"><a href="#从-vit-可行到-dit-scaling-成立">从 ViT 可行到 DiT scaling 成立</a></li><li class="toc-sub"><a href="#图像侧-内部表示与算力分配优化">图像侧：内部表示与算力分配优化</a></li><li class="toc-sub"><a href="#视频侧-控制与长时程扩展">视频侧：控制与长时程扩展</a></li><li class="toc-sub"><a href="#工程生态的证据边界">工程生态的证据边界</a></li><li class="toc-sub"><a href="#替代路线">替代路线</a></li></ol></li><li><a href="#全文核验后的量化锚点">全文核验后的量化锚点</a></li><li><a href="#这条实体现在意味着什么">这条实体现在意味着什么</a></li><li><a href="#当前关系网络">当前关系网络</a></li><li><a href="#证据">证据</a></li><li><a href="#当前判断">当前判断</a></li><li><a href="#相关页面">相关页面</a></li></ol></details></aside>
         <section class="article-content" lang="zh-CN"><p class="translation-notice" role="note">English translation pending — this page shows the Chinese original.</p><section class="reading-lead"><h2 id="概述">概述</h2>
-<p>这一页对应 DiT（Diffusion Transformer）及其相近的 Transformer 风格扩散主干。当前证据把它定位为横跨图像与视频生成的主要可扩展架构之一：U-ViT 与 DiT 提供可行性和 scaling 依据，D²iT 与 Tora 展示直接改造，LinGen 和 DiffuSSM 则揭示 attention 复杂度与替代主干的边界。</p>
+<p>扩散 Transformer（DiT）把带噪的图像特征切成小块。每一块都能参考画面的其他部分，判断下一步该怎样调整。</p>
 </section><div class="reading-tools"><span>Sections · 08</span><button hidden type="button" data-reading-toggle data-open="Expand all" data-close="Collapse all">Expand all</button></div><details class="reading-section"><summary><h2 id="这个实体为什么重要">这个实体为什么重要</h2></summary><div class="reading-body">
-<ul>
-<li>它同时出现在图像生成与视频生成两侧，是少数真正横跨多个 topic 的技术主干。</li>
-<li>它经常不是“被替换掉”的对象，而是“被继续扩展”的对象，说明社区把它当作可持续演进的平台。</li>
-<li>如果后续继续 ingest 新论文，很多方法都可以直接放到 DiT 这一条技术谱系里理解，而不必每次从头分类。</li>
-</ul>
+<p>生成图像时，DiT 可以同时处理不同尺度的画面。生成视频时，研究者还能让它按给定的轨迹安排运动。读新方法时，先看它改变了哪一步，再看它有没有实测画质和耗时。</p>
 </div></details><details class="reading-section"><summary><h2 id="当前观察到的演化方向">当前观察到的演化方向</h2></summary><div class="reading-body">
 <h3 id="从-vit-可行到-dit-scaling-成立">从 ViT 可行到 DiT scaling 成立</h3>
 <ul>
@@ -145,7 +141,8 @@
 </ul>
 <h3 id="图像侧-内部表示与算力分配优化">图像侧：内部表示与算力分配优化</h3>
 <ul>
-<li><a class="wikilink" href="../../en/sources/2026-04-12-d2it.html">D²iT：用于高精度图像生成的动态扩散 Transformer</a> 代表在图像侧通过动态区域压缩改造 DiT 内部表示与算力分配。</li>
+<li><a class="wikilink" href="../../en/sources/2026-04-12-d2it.html">D²iT</a> 按区域调整每块的大小，把计算分给不同位置。</li>
+<li><a class="wikilink" href="../../en/sources/2026-12-29-decomposable-flow-matching.html">DFM</a> 把计算分给不同阶段。底图切小块，细节层切大块，两层的块数相同。对应位置的特征相加，送入同一个 DiT。模型先画底图，随后同时调整两层。</li>
 </ul>
 <h3 id="视频侧-控制与长时程扩展">视频侧：控制与长时程扩展</h3>
 <ul>
@@ -160,6 +157,7 @@
 </ul>
 </div></details><details class="reading-section"><summary><h2 id="全文核验后的量化锚点">全文核验后的量化锚点</h2></summary><div class="reading-body">
 <ul>
+<li><strong>DFM 的计时</strong>　普通流匹配和分阶段生成都用了 2.43 秒采样。共用主干可以分阶段画图，这次计时看不出加速。</li>
 <li><strong>U-ViT 可行性</strong>：ImageNet 256×256 FID 2.29，CIFAR-10 FID 3.11；长跳连是最关键结构，证明 ViT 去噪器可竞争，尚未形成严格 scaling law。</li>
 <li><strong>DiT scaling</strong>：12 个模型规模 × patch 配置中，前向 Gflops 与 FID-50K 的相关系数为 -0.93；ImageNet 256 CFG FID 2.27。证据严格限定于类条件 latent image generation。</li>
 <li><strong>DiffuSSM 反证</strong>：ImageNet 256 无 CFG FID 9.07，优于同表 DiT-XL/2 的 9.62；有 CFG 时为 2.28 vs 2.27。它以更低训练计算获得接近表现，512×512 仍落后 DiT。</li>
@@ -171,7 +169,7 @@
 <p>现有证据说明 DiT 已经从单篇方法发展为可持续改造的主要架构谱系。平台性目前由三类材料共同支撑：</p>
 <ul>
 <li>U-ViT 与 DiT 提供可行性和 scaling 依据；</li>
-<li>D²iT 与 Tora 展示图像、视频侧的直接改造；</li>
+<li>D²iT、DFM 与 Tora 展示图像和视频中对主干的直接改造。</li>
 <li>LinGen 与 DiffuSSM 标出纯 attention DiT 的效率边界和替代路线。</li>
 </ul>
 <p>“整个生成领域的默认主干”仍需要采用率统计与 DiT 专属工程证据。</p>
@@ -183,6 +181,7 @@
 </ul>
 </div></details><details class="reading-section"><summary><h2 id="证据">证据</h2></summary><div class="reading-body">
 <ul>
+<li><a class="wikilink" href="../../en/sources/2026-12-29-decomposable-flow-matching.html">DFM</a></li>
 <li><a class="wikilink" href="../../en/sources/2026-04-15-all-are-worth-words.html">All Are Worth Words：把 ViT 直接变成扩散模型主干</a></li>
 <li><a class="wikilink" href="../../en/sources/2026-04-15-scalable-diffusion-models-with-transformers.html">Scalable Diffusion Models with Transformers：DiT 把 Transformer 真正坐实为可扩展扩散主干</a></li>
 <li><a class="wikilink" href="../../en/sources/2026-04-12-d2it.html">D²iT：用于高精度图像生成的动态扩散 Transformer</a></li>
@@ -201,8 +200,8 @@
 </ul></div></details></section>
       </div>
       
-      <details class="reading-extra"><summary>Related pages and sources</summary><section class="related-box" id="related"><h2>Related pages</h2><div class="related-grid"><div class="related-group related-related_topics"><h3>Related topics<span class="related-count">3</span></h3><ul><li><a class="wikilink" href="../../en/topics/image-generation.html">Image Generation</a></li><li><a class="wikilink" href="../../en/topics/video-generation.html">Video Generation</a></li><li><a class="wikilink" href="../../en/topics/diffusion-models.html">Diffusion Models</a></li></ul></div><div class="related-group related-source_notes"><h3>Source notes<span class="related-count">6</span></h3><ul><li><a class="wikilink" href="../../en/sources/2026-04-15-all-are-worth-words.html">All Are Worth Words：把 ViT 直接变成扩散模型主干</a></li><li><a class="wikilink" href="../../en/sources/2026-04-15-scalable-diffusion-models-with-transformers.html">Scalable Diffusion Models with Transformers：DiT 把 Transformer 真正坐实为可扩展扩散主干</a></li><li><a class="wikilink" href="../../en/sources/2026-04-12-d2it.html">D²iT：用于高精度图像生成的动态扩散 Transformer</a></li><li><a class="wikilink" href="../../en/sources/2026-04-12-lingen.html">LinGen：面向高分辨率分钟级文本到视频生成的线性复杂度框架</a></li><li><a class="wikilink" href="../../en/sources/2026-04-12-tora.html">Tora：面向视频生成的轨迹导向扩散 Transformer</a></li><li><a class="wikilink" href="../../en/sources/2026-04-15-diffusion-models-without-attention.html">Diffusion Models Without Attention：不用注意力也能做高分辨率扩散</a></li></ul></div></div></section></details>
-      <details class="reading-extra"><summary>Citing pages</summary><section class="backlinks-box" id="referenced-by"><h2>Referenced by<span class="related-count">17</span></h2><ul><li><a href="../../en/claims/claim-dit-is-becoming-the-default-scalable-generation-backbone.html">DiT and Transformer-Style Denoisers Are Now Major Scalable Generative Backbones</a><span>Claim</span></li><li><a href="../../en/index.html">Index</a><span>Entry</span></li><li><a href="../../en/sources/2026-04-12-tora.html">Tora：面向视频生成的轨迹导向扩散 Transformer</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-14-encapsulated-composition-t2i-t2v.html">Encapsulated Composition：组合式文本到图像/视频模型高质量视频合成</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-14-motionstone.html">MotionStone：用 DiT 解耦运动强度调制的图像到视频生成</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-15-all-are-worth-words.html">All Are Worth Words：把 ViT 直接变成扩散模型主干</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-15-diffusion-models-without-attention.html">Diffusion Models Without Attention：不用注意力也能做高分辨率扩散</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-15-scalable-diffusion-models-with-transformers.html">Scalable Diffusion Models with Transformers：DiT 把 Transformer 真正坐实为可扩展扩散主干</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-16-accelerating-dit-gradient-cache.html">Accelerating Diffusion Transformer via Gradient-Optimized Cache：修正 DiT 缓存误差</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-16-sana-sprint.html">SANA-Sprint：连续时间一致性与对抗蒸馏的一步线性 DiT</a><span>Source note</span></li><li><a href="../../en/sources/2026-11-13-flowar.html">FlowAR:Scale-wise Autoregressive Image Generation Meets Flow Matching</a><span>Source note</span></li><li><a href="../../en/topics/diffusion-efficiency-engineering.html">Diffusion Efficiency Engineering</a><span>Topic</span></li><li><a href="../../en/topics/diffusion-models.html">Diffusion Models</a><span>Topic</span></li><li><a href="../../en/topics/image-generation.html">Image Generation</a><span>Topic</span></li><li><a href="../../en/topics/video-generation.html">Video Generation</a><span>Topic</span></li><li><a href="../../en/topics/vision-backbones.html">Visual Representations and Backbones</a><span>Topic</span></li><li><a href="../../en/topics/visual-generation-foundations.html">Foundations of Visual Generative Models</a><span>Topic</span></li></ul></section></details>
+      <details class="reading-extra"><summary>Related pages and sources</summary><section class="related-box" id="related"><h2>Related pages</h2><div class="related-grid"><div class="related-group related-related_topics"><h3>Related topics<span class="related-count">3</span></h3><ul><li><a class="wikilink" href="../../en/topics/image-generation.html">Image Generation</a></li><li><a class="wikilink" href="../../en/topics/video-generation.html">Video Generation</a></li><li><a class="wikilink" href="../../en/topics/diffusion-models.html">Diffusion Models</a></li></ul></div><div class="related-group related-source_notes"><h3>Source notes<span class="related-count">7</span></h3><ul><li><a class="wikilink" href="../../en/sources/2026-12-29-decomposable-flow-matching.html">Improving Progressive Generation with Decomposable Flow Matching</a></li><li><a class="wikilink" href="../../en/sources/2026-04-15-all-are-worth-words.html">All Are Worth Words：把 ViT 直接变成扩散模型主干</a></li><li><a class="wikilink" href="../../en/sources/2026-04-15-scalable-diffusion-models-with-transformers.html">Scalable Diffusion Models with Transformers：DiT 把 Transformer 真正坐实为可扩展扩散主干</a></li><li><a class="wikilink" href="../../en/sources/2026-04-12-d2it.html">D²iT：用于高精度图像生成的动态扩散 Transformer</a></li><li><a class="wikilink" href="../../en/sources/2026-04-12-lingen.html">LinGen：面向高分辨率分钟级文本到视频生成的线性复杂度框架</a></li><li><a class="wikilink" href="../../en/sources/2026-04-12-tora.html">Tora：面向视频生成的轨迹导向扩散 Transformer</a></li><li><a class="wikilink" href="../../en/sources/2026-04-15-diffusion-models-without-attention.html">Diffusion Models Without Attention：不用注意力也能做高分辨率扩散</a></li></ul></div></div></section></details>
+      <details class="reading-extra"><summary>Citing pages</summary><section class="backlinks-box" id="referenced-by"><h2>Referenced by<span class="related-count">18</span></h2><ul><li><a href="../../en/claims/claim-dit-is-becoming-the-default-scalable-generation-backbone.html">DiT and Transformer-Style Denoisers Are Now Major Scalable Generative Backbones</a><span>Claim</span></li><li><a href="../../en/index.html">Index</a><span>Entry</span></li><li><a href="../../en/sources/2026-04-12-tora.html">Tora：面向视频生成的轨迹导向扩散 Transformer</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-14-encapsulated-composition-t2i-t2v.html">Encapsulated Composition：组合式文本到图像/视频模型高质量视频合成</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-14-motionstone.html">MotionStone：用 DiT 解耦运动强度调制的图像到视频生成</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-15-all-are-worth-words.html">All Are Worth Words：把 ViT 直接变成扩散模型主干</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-15-diffusion-models-without-attention.html">Diffusion Models Without Attention：不用注意力也能做高分辨率扩散</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-15-scalable-diffusion-models-with-transformers.html">Scalable Diffusion Models with Transformers：DiT 把 Transformer 真正坐实为可扩展扩散主干</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-16-accelerating-dit-gradient-cache.html">Accelerating Diffusion Transformer via Gradient-Optimized Cache：修正 DiT 缓存误差</a><span>Source note</span></li><li><a href="../../en/sources/2026-04-16-sana-sprint.html">SANA-Sprint：连续时间一致性与对抗蒸馏的一步线性 DiT</a><span>Source note</span></li><li><a href="../../en/sources/2026-11-13-flowar.html">FlowAR:Scale-wise Autoregressive Image Generation Meets Flow Matching</a><span>Source note</span></li><li><a href="../../en/sources/2026-12-29-decomposable-flow-matching.html">Improving Progressive Generation with Decomposable Flow Matching</a><span>Source note</span></li><li><a href="../../en/topics/diffusion-efficiency-engineering.html">Diffusion Efficiency Engineering</a><span>Topic</span></li><li><a href="../../en/topics/diffusion-models.html">Diffusion Models</a><span>Topic</span></li><li><a href="../../en/topics/image-generation.html">Image Generation</a><span>Topic</span></li><li><a href="../../en/topics/video-generation.html">Video Generation</a><span>Topic</span></li><li><a href="../../en/topics/vision-backbones.html">Visual Representations and Backbones</a><span>Topic</span></li><li><a href="../../en/topics/visual-generation-foundations.html">Foundations of Visual Generative Models</a><span>Topic</span></li></ul></section></details>
       <details class="reading-extra"><summary>Tags</summary><div class="tag-row"><a class="tag" href="../../en/tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../../en/tags.html#method">#method</a><a class="tag" href="../../en/tags.html#diffusion">#diffusion</a></div></details>
       <details class="metadata-box" id="metadata"><summary><span class="summary-label"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>Metadata</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><pre>{
   &quot;id&quot;: &quot;entity-diffusion-transformer&quot;,
@@ -210,7 +209,7 @@
   &quot;title&quot;: &quot;扩散 Transformer&quot;,
   &quot;status&quot;: &quot;active&quot;,
   &quot;created&quot;: &quot;2026-04-12&quot;,
-  &quot;updated&quot;: &quot;2026-07-12&quot;,
+  &quot;updated&quot;: &quot;2026-12-29&quot;,
   &quot;tags&quot;: [
     &quot;near-cvpr-2025&quot;,
     &quot;method&quot;,
@@ -226,6 +225,7 @@
     &quot;topics/diffusion-models&quot;
   ],
   &quot;source_notes&quot;: [
+    &quot;sources/2026-12-29-decomposable-flow-matching&quot;,
     &quot;sources/2026-04-15-all-are-worth-words&quot;,
     &quot;sources/2026-04-15-scalable-diffusion-models-with-transformers&quot;,
     &quot;sources/2026-04-12-d2it&quot;,
