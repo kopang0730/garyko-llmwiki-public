@@ -121,7 +121,7 @@
     <article class="article-shell">
       
       <header class="article-header" data-motion="reveal">
-        <div class="reading-meta"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">›</span><span>问题</span><span class="crumb-sep" aria-hidden="true">›</span><strong>DINO 密集特征如何迁移到三维高斯语义分割？</strong></nav><span class="eyebrow">更新于 2026-11-14</span></div>
+        <div class="reading-meta"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">首页</a><span class="crumb-sep" aria-hidden="true">›</span><span>问题</span><span class="crumb-sep" aria-hidden="true">›</span><strong>DINO 密集特征如何迁移到三维高斯语义分割？</strong></nav><span class="eyebrow">更新于 2026-12-30</span></div>
         <h1><span class="title-main">DINO 密集特征如何迁移到三维高斯语义分割？</span></h1>
         
         <p class="article-actions"><a class="btn btn-primary" href="../topics/vision-backbones.html">回到专题：图像表示与视觉主干网络<span aria-hidden="true"> →</span></a></p>
@@ -129,8 +129,8 @@
       </header>
       <div class="article-layout has-rail">
         <aside class="article-rail"><details class="toc" open><summary><span class="summary-label"><svg class="ui-icon" data-icon="list-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>目录</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><ol><li><a href="#问题">问题</a></li><li><a href="#当前证据与尚待解决的环节">当前证据与尚待解决的环节</a></li><li><a href="#新增评测边界">新增评测边界</a></li><li><a href="#优先验证的问题">优先验证的问题</a></li><li><a href="#最小可证伪实验">最小可证伪实验</a></li><li><a href="#相关页面">相关页面</a></li></ol></details></aside>
-        <section class="article-content"><section class="question-hero" data-motion="reveal"><div class="open-question-panel"><a href="#related"><strong>6</strong> 候选来源</a><a href="#related"><strong>2</strong> 相关主题</a></div></section><section class="reading-lead"><h2 id="问题">问题</h2>
-<p><strong>前瞻研究假设</strong>：冻结 DINO 系列提取多视图二维密集特征，结合相机与可见性，将特征投影/蒸馏到三维高斯，再连接有监督语义头或聚类与类别映射。该流程是用户的后续研究兴趣；当前 DINO 家族证据仅支撑二维特征及部分对应能力，完整高斯语义分割效果需要新增实验。</p>
+        <section class="article-content"><section class="question-hero" data-motion="reveal"><div class="open-question-panel"><a href="#related"><strong>7</strong> 候选来源</a><a href="#related"><strong>2</strong> 相关主题</a></div></section><section class="reading-lead"><h2 id="问题">问题</h2>
+<p>如果把同一物体在不同照片上的 DINO 特征合在一起，换个角度还能找对它吗？现有研究支持用 DINO 提取二维特征。它能否让三维高斯的语义标签更准，还需要直接对照。</p>
 <p><code>多视图 RGB → 冻结 DINO patch 特征 → 可见性加权投影或可微特征渲染蒸馏 → 每个高斯的语义特征 → 语义头 / 聚类 → 具名类别与分割评测</code></p>
 </section><div class="reading-tools"><span>章节 · 05</span><button hidden type="button" data-reading-toggle data-open="展开全文" data-close="收起全文">展开全文</button></div><details class="reading-section"><summary><h2 id="当前证据与尚待解决的环节">当前证据与尚待解决的环节</h2></summary><div class="reading-body">
 <ul>
@@ -139,9 +139,9 @@
 <li><a class="wikilink" href="../sources/2026-09-27-dinov3.html">DINOv3：稳定密集特征的视觉基础模型</a> 作者稿包含 NAVI/SPair 对应评测，正式身份为 TMLR 2026；正式全文版本核对待补。多视图对应评估与三维高斯场景语义分割分别验证。</li>
 </ul>
 </div></details><details class="reading-section"><summary><h2 id="新增评测边界">新增评测边界</h2></summary><div class="reading-body">
-<p><a class="wikilink" href="../sources/2026-10-24-scenesplat-plus-plus.html">SceneSplat++</a>说明直接三维前景分割与二维渲染掩码需要分别测量，跨域和相同教师对照仍可出现排名反转。<a class="wikilink" href="../sources/2026-10-24-male-gs-pt-ovs.html">MALE-GS／PT-OVS</a>补充野外光照与临时遮挡下的特征学习，但主测试仍是二维掩码，不能验证本问题的三维语义迁移。</p>
-<p>在后续实验中固定教师、场景划分、忽略类、投票邻域和提示词；前端、建场、特征训练与查询时间分别记录。图像／三维语义／目标选择／编辑结果分别验收。本问题继续为待实验假设。</p>
-<p>OpenGaussian新增的对照提醒：<a class="wikilink" href="../sources/2026-11-14-opengaussian.html">OpenGaussian</a>先训练实例分组，再关联未压缩CLIP向量，不直接验证DINO迁移。后续实验应把实例分组误差和语言关联误差分开，保持同一输入点云、增密开关、类别集合及场景参数；先选三维再渲染的二维分数不能替代逐点真值。原文消融表与正文编号冲突未解决，不能直接把病例号当配置。</p>
+<p><a class="wikilink" href="../sources/2026-12-30-segment-then-splat.html">Segment then Splat</a> 用图文模型 CLIP 按名字找物体。过滤掉部分训练掩码后，拉面场景的平均重叠率提高了 12.19 个百分点，分饼干场景只提高了 0.07 个百分点。这组比较没有换过视觉特征。</p>
+<table><thead><tr><th>想查哪种错误</th><th>怎样分开测</th></tr></thead><tbody><tr><td>跟错物体</td><td>固定相机和高斯点，查同一件东西换视角后是否被重复编号。</td></tr><tr><td>名字没配对</td><td>固定分组和候选类别，再比较特征。<a class="wikilink" href="../sources/2026-11-14-opengaussian.html">OpenGaussian</a> 先分组再配名字，适合检查这一步。</td></tr><tr><td>轮廓对不上</td><td>单独评可见区域。被挡的部分用其他视角或独立三维标签核对，缺标注就列为未知。</td></tr></tbody></table>
+<p><a class="wikilink" href="../sources/2026-10-24-scenesplat-plus-plus.html">SceneSplat++</a> 直接检查三维前景，换数据或对齐教师后排名可能反转。<a class="wikilink" href="../sources/2026-10-24-male-gs-pt-ovs.html">MALE-GS／PT-OVS</a> 研究光照与临时遮挡，主测试仍按二维轮廓计分。两者都没有回答上面的特征对照问题。</p>
 </div></details><details class="reading-section"><summary><h2 id="优先验证的问题">优先验证的问题</h2></summary><div class="reading-body">
 <ol>
 <li><strong>多视图一致性</strong>：同一个可见表面在不同相机中是否得到相近向量？相机误差、视角变化、重复纹理和光照分别影响多少？训练视角之外的新视角能否保持一致？</li>
@@ -149,7 +149,7 @@
 <li><strong>遮挡与边界</strong>：同一像素的 alpha 混合是否将前后景特征混在一起？薄物体、半透明边缘和遮挡解除后的高斯如何更新？可见性/深度门控是否减少标签泄漏？</li>
 </ol>
 </div></details><details class="reading-section"><summary><h2 id="最小可证伪实验">最小可证伪实验</h2></summary><div class="reading-body">
-<p>固定同一场景、相机、训练/留出视图与高斯几何。先缓存一种 DINOv2 模型的二维特征；分别比较直接多视图特征平均、可见性加权融合与渲染蒸馏。语义标签只按预先约定的训练划分使用，留出视图仅计分；语义头参数量和训练预算保持一致。</p>
+<p>固定同一场景、相机、训练和留出视图、高斯几何、掩码筛选与实例编号。按场景保留逐帧和逐条查询的结果，分别汇总。先缓存一种 DINOv2 模型的二维特征；分别比较直接多视图特征平均、可见性加权融合与渲染蒸馏。语义标签只按预先约定的训练划分使用，留出视图仅计分；语义头参数量和训练预算保持一致。</p>
 <table><thead><tr><th>验证维度</th><th>建议指标</th><th>判断目标</th></tr></thead><tbody><tr><td>三维/留出视角语义</td><td>mIoU ↑、类别平均精度 ↑</td><td>验证具名类别质量</td></tr><tr><td>多视图</td><td>可见同点特征误差 ↓、跨视角标签冲突率 ↓</td><td>验证融合一致性</td></tr><tr><td>细节</td><td>边界 F-score ↑、遮挡区域 mIoU ↑</td><td>检查前后景混合与薄结构</td></tr><tr><td>实用成本</td><td>特征存储 MB ↓、提取时间 ↓、训练时间 ↓</td><td>分开核算特征前端与高斯优化</td></tr></tbody></table>
 <p>继续条件：固定几何和标注预算后，留出视角语义/边界质量获得稳定改善。止损条件：收益仅出现在训练视图，或来自额外标注/更大语义头；此时先回查融合与数据划分。</p>
 </div></details><details class="reading-section"><summary><h2 id="相关页面">相关页面</h2></summary><div class="reading-body">
@@ -160,8 +160,8 @@
 </ul></div></details></section>
       </div>
       
-      <details class="reading-extra"><summary>关联与来源</summary><section class="related-box" id="related"><h2>关联页面</h2><div class="related-grid"><div class="related-group related-related_topics"><h3>相关主题<span class="related-count">2</span></h3><ul><li><a class="wikilink" href="../topics/vision-backbones.html">图像表示与视觉主干网络</a></li><li><a class="wikilink" href="../topics/3d-gaussian-splatting.html">高斯科研地图：表征、语义、建图与二维图像</a></li></ul></div><div class="related-group related-related_entities"><h3>相关实体<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../entities/dino-family.html">DINO 家族：自监督视觉表示与预训练骨干</a></li></ul></div><div class="related-group related-candidate_sources"><h3>候选来源<span class="related-count">6</span></h3><ul><li><a class="wikilink" href="../sources/2026-11-14-opengaussian.html">OpenGaussian：二维分割好，不等于三维点选得对</a></li><li><a class="wikilink" href="../sources/2026-10-24-scenesplat-plus-plus.html">SceneSplat++：直接三维语言评测与高斯场景数据</a></li><li><a class="wikilink" href="../sources/2026-10-24-male-gs-pt-ovs.html">MALE-GS：野外照片的语言高斯与 PT-OVS</a></li><li><a class="wikilink" href="../sources/2026-09-27-dino.html">DINO：自蒸馏学习视觉 Transformer 表示</a></li><li><a class="wikilink" href="../sources/2026-09-27-dinov2.html">DINOv2：可迁移的自监督视觉特征</a></li><li><a class="wikilink" href="../sources/2026-09-27-dinov3.html">DINOv3：稳定密集特征的视觉基础模型</a></li></ul></div></div></section></details>
-      <details class="reading-extra"><summary>引用本文</summary><section class="backlinks-box" id="referenced-by"><h2>被引用<span class="related-count">10</span></h2><ul><li><a href="../entities/dino-family.html">DINO 家族：自监督视觉表示与预训练骨干</a><span>实体</span></li><li><a href="../index.html">索引</a><span>入口</span></li><li><a href="../sources/2026-09-27-dino.html">DINO：自蒸馏学习视觉 Transformer 表示</a><span>来源笔记</span></li><li><a href="../sources/2026-09-27-dinov2.html">DINOv2：可迁移的自监督视觉特征</a><span>来源笔记</span></li><li><a href="../sources/2026-09-27-dinov3.html">DINOv3：稳定密集特征的视觉基础模型</a><span>来源笔记</span></li><li><a href="../sources/2026-10-24-male-gs-pt-ovs.html">MALE-GS：野外照片的语言高斯与 PT-OVS</a><span>来源笔记</span></li><li><a href="../sources/2026-10-24-scenesplat-plus-plus.html">SceneSplat++：直接三维语言评测与高斯场景数据</a><span>来源笔记</span></li><li><a href="../sources/2026-11-14-opengaussian.html">OpenGaussian：二维分割好，不等于三维点选得对</a><span>来源笔记</span></li><li><a href="../topics/3d-gaussian-splatting.html">高斯科研地图：表征、语义、建图与二维图像</a><span>主题</span></li><li><a href="../topics/vision-backbones.html">图像表示与视觉主干网络</a><span>主题</span></li></ul></section></details>
+      <details class="reading-extra"><summary>关联与来源</summary><section class="related-box" id="related"><h2>关联页面</h2><div class="related-grid"><div class="related-group related-related_topics"><h3>相关主题<span class="related-count">2</span></h3><ul><li><a class="wikilink" href="../topics/vision-backbones.html">图像表示与视觉主干网络</a></li><li><a class="wikilink" href="../topics/3d-gaussian-splatting.html">高斯科研地图：表征、语义、建图与二维图像</a></li></ul></div><div class="related-group related-related_entities"><h3>相关实体<span class="related-count">1</span></h3><ul><li><a class="wikilink" href="../entities/dino-family.html">DINO 家族：自监督视觉表示与预训练骨干</a></li></ul></div><div class="related-group related-candidate_sources"><h3>候选来源<span class="related-count">7</span></h3><ul><li><a class="wikilink" href="../sources/2026-12-30-segment-then-splat.html">Segment then Splat：选对了物体，为什么还会丢分？</a></li><li><a class="wikilink" href="../sources/2026-11-14-opengaussian.html">OpenGaussian：二维分割好，不等于三维点选得对</a></li><li><a class="wikilink" href="../sources/2026-10-24-scenesplat-plus-plus.html">SceneSplat++：直接三维语言评测与高斯场景数据</a></li><li><a class="wikilink" href="../sources/2026-10-24-male-gs-pt-ovs.html">MALE-GS：野外照片的语言高斯与 PT-OVS</a></li><li><a class="wikilink" href="../sources/2026-09-27-dino.html">DINO：自蒸馏学习视觉 Transformer 表示</a></li><li><a class="wikilink" href="../sources/2026-09-27-dinov2.html">DINOv2：可迁移的自监督视觉特征</a></li><li><a class="wikilink" href="../sources/2026-09-27-dinov3.html">DINOv3：稳定密集特征的视觉基础模型</a></li></ul></div></div></section></details>
+      <details class="reading-extra"><summary>引用本文</summary><section class="backlinks-box" id="referenced-by"><h2>被引用<span class="related-count">11</span></h2><ul><li><a href="../entities/dino-family.html">DINO 家族：自监督视觉表示与预训练骨干</a><span>实体</span></li><li><a href="../index.html">索引</a><span>入口</span></li><li><a href="../sources/2026-09-27-dino.html">DINO：自蒸馏学习视觉 Transformer 表示</a><span>来源笔记</span></li><li><a href="../sources/2026-09-27-dinov2.html">DINOv2：可迁移的自监督视觉特征</a><span>来源笔记</span></li><li><a href="../sources/2026-09-27-dinov3.html">DINOv3：稳定密集特征的视觉基础模型</a><span>来源笔记</span></li><li><a href="../sources/2026-10-24-male-gs-pt-ovs.html">MALE-GS：野外照片的语言高斯与 PT-OVS</a><span>来源笔记</span></li><li><a href="../sources/2026-10-24-scenesplat-plus-plus.html">SceneSplat++：直接三维语言评测与高斯场景数据</a><span>来源笔记</span></li><li><a href="../sources/2026-11-14-opengaussian.html">OpenGaussian：二维分割好，不等于三维点选得对</a><span>来源笔记</span></li><li><a href="../sources/2026-12-30-segment-then-splat.html">Segment then Splat：选对了物体，为什么还会丢分？</a><span>来源笔记</span></li><li><a href="../topics/3d-gaussian-splatting.html">高斯科研地图：表征、语义、建图与二维图像</a><span>主题</span></li><li><a href="../topics/vision-backbones.html">图像表示与视觉主干网络</a><span>主题</span></li></ul></section></details>
       <details class="reading-extra"><summary>标签</summary><div class="tag-row"><a class="tag" href="../tags.html#near-cvpr-2025">#near-cvpr-2025</a><a class="tag" href="../tags.html#survey-needed">#survey-needed</a><a class="tag" href="../tags.html#segmentation">#segmentation</a><a class="tag" href="../tags.html#gaussian-splatting">#gaussian-splatting</a><a class="tag" href="../tags.html#representation-learning">#representation-learning</a></div></details>
       <details class="metadata-box" id="metadata"><summary><span class="summary-label"><svg class="ui-icon" data-icon="database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><span>元数据</span></span><svg class="ui-icon summary-chevron" data-icon="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><pre>{
   &quot;id&quot;: &quot;question-dino-features-for-3dgs-semantics&quot;,
@@ -169,7 +169,7 @@
   &quot;title&quot;: &quot;DINO 密集特征如何迁移到三维高斯语义分割？&quot;,
   &quot;status&quot;: &quot;open&quot;,
   &quot;created&quot;: &quot;2026-09-27&quot;,
-  &quot;updated&quot;: &quot;2026-11-14&quot;,
+  &quot;updated&quot;: &quot;2026-12-30&quot;,
   &quot;tags&quot;: [
     &quot;near-cvpr-2025&quot;,
     &quot;survey-needed&quot;,
@@ -187,6 +187,7 @@
     &quot;entities/dino-family&quot;
   ],
   &quot;candidate_sources&quot;: [
+    &quot;sources/2026-12-30-segment-then-splat&quot;,
     &quot;sources/2026-11-14-opengaussian&quot;,
     &quot;sources/2026-10-24-scenesplat-plus-plus&quot;,
     &quot;sources/2026-10-24-male-gs-pt-ovs&quot;,
